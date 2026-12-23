@@ -19,7 +19,7 @@
   <meta property="og:title" content="My CODS 2026 experience: a talk, a beautiful campus and a lot of good conversations">
   <meta property="og:description" content="Presenting our paper on LLMs for multi-agent planning at CODS 2026, DA-IICT Gandhinagar, and everything around it.">
   <meta property="og:url" content="https://skasifiqbal-cs.github.io/blog/cods-2026/">
-  <meta property="og:image" content="https://skasifiqbal-cs.github.io/blog/cods-2026/tradeoff.png">
+  <meta property="og:image" content="https://skasifiqbal-cs.github.io/blog/cods-2026/backdrop.jpg">
   <link rel="icon" type="image/png" href="../../images/favicon.png">
   <style>
 @font-face { font-family: "Hanken Grotesk"; font-weight: 400 700; font-display: swap; src: url(../fonts/HankenGrotesk.woff2) format("woff2"); }
@@ -48,8 +48,14 @@ p { margin-block: 0 18px; }
 .byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 .byline b { display: block; font-weight: 600; color: var(--ink); }
 
-/* Tiles: the strip on top, and one beside each heading */
-.strip { display: block; width: 100%; height: auto; border-radius: 6px; }
+/* Title with the tiles stepping down beside it */
+.hero { position: relative; padding-top: 60px; }
+.tiles { position: absolute; top: 0; left: 0; width: 100%; height: auto; border-radius: 6px 6px 0 0; }
+.hero h1 { max-width: 556px; }
+.hero > :not(svg) { position: relative; }
+@media (max-width: 780px) { .hero { padding-top: 0; } .tiles { position: static; display: block; aspect-ratio: 12 / 1; border-radius: 6px; } }
+
+/* One tile beside each heading */
 h2 { display: flex; align-items: center; gap: 12px; }
 h2 svg { flex: none; width: 30px; height: 30px; border-radius: 5px; }
 
@@ -63,12 +69,13 @@ h2 svg { flex: none; width: 30px; height: 30px; border-radius: 5px; }
 figcaption { font: 15px/1.4 var(--sans); }
 figcaption b { display: block; font-size: 17px; font-weight: 700; }
 
-/* Photo collage. 2 photos: wide + narrow. 3 photos: one large + two stacked. "flip" mirrors it. */
-.photos { display: grid; grid-template-columns: 2fr 1fr; grid-auto-rows: 160px; gap: 8px; margin-block: 28px; }
-.photos.flip { grid-template-columns: 1fr 2fr; }
-.photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
-.photos img:first-child, .photos img:nth-child(2):last-child { grid-row: span 2; }
-.photos.flip img:first-child { grid-column: 2; grid-row: 1 / span 2; }
+/* Photos: a pair is wide + narrow, "trio" is three upright, "aside" sits beside the text */
+.photos { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-block: 28px; }
+.photos img { width: 100%; height: 320px; object-fit: cover; border-radius: 6px; }
+.photos.trio { grid-template-columns: repeat(3, 1fr); }
+.aside { float: right; width: 250px; margin: 6px 0 14px 26px; border-radius: 6px; }
+.aside.wide { width: 330px; }
+h2 { clear: both; }
 
 .end { margin-top: 40px; margin-bottom: 80px; padding-top: 18px; border-top: 1px solid var(--line); font: 15px/1.5 var(--sans); color: var(--grey); }
 
@@ -76,7 +83,9 @@ figcaption b { display: block; font-size: 17px; font-weight: 700; }
   body { font-size: 18px; }
   h1 { margin-top: 20px; }
   .figures { grid-template-columns: minmax(0, 1fr); }
-  .photos { grid-auto-rows: 110px; gap: 6px; }
+  .photos { gap: 6px; }
+  .photos img { height: 190px; }
+  .aside, .aside.wide { float: none; display: block; width: 100%; max-height: 300px; object-fit: cover; object-position: 50% 20%; margin: 0 0 18px; }
 }
   </style>
 </head>
@@ -88,32 +97,24 @@ figcaption b { display: block; font-size: 17px; font-weight: 700; }
 <!-- The post starts here. Edit the words between the tags. -->
 <article>
 
-<svg class="strip" viewBox="0 0 480 40" aria-hidden="true"><use href="#t-steps" x="0" width="40" height="40"/><use href="#t-sun" x="40" width="40" height="40"/><use href="#t-quarter" x="80" width="40" height="40"/><use href="#t-leaf" x="120" width="40" height="40"/><use href="#t-arch" x="160" width="40" height="40"/><use href="#t-tri" x="200" width="40" height="40"/><use href="#t-halves" x="240" width="40" height="40"/><use href="#t-steps" x="280" width="40" height="40"/><use href="#t-leaf" x="320" width="40" height="40"/><use href="#t-sun" x="360" width="40" height="40"/><use href="#t-quarter" x="400" width="40" height="40"/><use href="#t-arch" x="440" width="40" height="40"/></svg>
-
+<header class="hero">
+<svg class="tiles" preserveAspectRatio="xMidYMin slice" viewBox="0 0 480 200" aria-hidden="true"><use href="#t-steps" x="0" y="0" width="40" height="40"/><use href="#t-sun" x="40" y="0" width="40" height="40"/><use href="#t-quarter" x="80" y="0" width="40" height="40"/><use href="#t-leaf" x="120" y="0" width="40" height="40"/><use href="#t-arch" x="160" y="0" width="40" height="40"/><use href="#t-tri" x="200" y="0" width="40" height="40"/><use href="#t-halves" x="240" y="0" width="40" height="40"/><use href="#t-steps" x="280" y="0" width="40" height="40"/><use href="#t-leaf" x="320" y="0" width="40" height="40"/><use href="#t-sun" x="360" y="0" width="40" height="40"/><use href="#t-quarter" x="400" y="0" width="80" height="80" transform="rotate(180 440 40)"/><use href="#t-halves" x="360" y="40" width="40" height="40" transform="rotate(90 380 60)"/><use href="#t-steps" x="400" y="80" width="40" height="40" transform="rotate(270 420 100)"/><use href="#t-sun" x="440" y="80" width="40" height="40"/><use href="#t-tri" x="440" y="120" width="40" height="40" transform="rotate(90 460 140)"/><use href="#t-leaf" x="440" y="160" width="40" height="40"/></svg>
 <h1>My CODS 2026 experience: a&nbsp;talk, a beautiful campus and a lot of good conversations</h1>
 <div class="byline"><img src="../../images/profile.jpg" alt=""><span><b>Sk Asif Iqbal</b>13 to 16 December 2026, Gandhinagar</span></div>
+</header>
 
 <p>This December I attended CODS 2026 at DA-IICT in Gandhinagar. I went to present a paper, and came back with much more than a finished talk. This is a short account of my time there.</p>
 
-<!-- PHOTOS: copy the files into this folder, fix the names below, then delete this line and the arrow line
 <div class="photos">
-  <img src="banner.jpg" alt="DESCRIBE">
-  <img src="badge.jpg" alt="DESCRIBE">
+  <img src="backdrop.jpg" alt="Me in front of the CODS 2026 backdrop">
+  <img src="banner.jpg" alt="The CODS 2026 banner at the venue">
 </div>
--->
 
 <h2><svg aria-hidden="true"><use href="#t-quarter"/></svg>Presenting our work</h2>
+<img class="aside" src="talk.jpg" alt="Me giving the talk at the CODS podium">
 <p>I presented our paper, "An Evaluation of LLM-Modulo Framework on Multi-Agent Planning", joint work with Dr. Mir Md Sajid Sarwar and Dr. Rajarshi Ray.</p>
 <p>The oral presentation was five minutes long. That is very little time to explain planning, multi-agent coordination and our results to a room with many different backgrounds. Preparing for it made me decide what the paper is really about: one question, one picture and one message.</p>
 <p>I also had a poster, which is a very different way to present. A talk goes in one direction. At a poster, the other person can stop you, ask why, and take the conversation somewhere you had not planned.</p>
-
-<!-- PHOTOS: copy the files into this folder, fix the names below, then delete this line and the arrow line
-<div class="photos">
-  <img src="talk-1.jpg" alt="DESCRIBE">
-  <img src="talk-2.jpg" alt="DESCRIBE">
-  <img src="poster.jpg" alt="DESCRIBE">
-</div>
--->
 
 <h2><svg aria-hidden="true"><use href="#t-tri"/></svg>A bit about the paper</h2>
 <p>The question is simple to state: can a large language model (LLM) plan for a team of agents, if a checker verifies every plan it writes?</p>
@@ -132,6 +133,7 @@ figcaption b { display: block; font-size: 17px; font-weight: 700; }
 <h2><svg aria-hidden="true"><use href="#t-sun"/></svg>Insightful talks and tutorials</h2>
 <p>CODS brought in experts from very different areas, and their talks were a highlight of the conference. Three that stood out:</p>
 <p><strong>Ganesh Ramakrishnan</strong> (IIT Bombay) gave a keynote on BharatGen, which builds language models for 22 Indian languages. It was inspiring to hear how much a team can achieve with limited resources, and how small and big models can learn from each other.</p>
+<img class="aside wide" src="keynote.jpg" alt="Manohar Swaminathan giving the keynote From Papers to Impact">
 <p><strong>Manohar Swaminathan</strong> (Microsoft Research India) spoke about moving from papers to impact. It was a bold and timely keynote, and a good reminder to ask why a piece of research matters.</p>
 <p><strong>Pralhad Deshpande</strong> (Emergence AI) presented a tutorial on teams of LLM agents, from simulated worlds to agents that build software together. It is close to my own work, and a wonderful look at where the field is going.</p>
 
@@ -140,27 +142,27 @@ figcaption b { display: block; font-size: 17px; font-weight: 700; }
 <p>CODS also brings academia and industry together. I got to interact with people from companies such as Google, Amazon, Adobe and Dolby, and we talked about the opportunities there. As a PhD student, it is easy to see only the academic side of research, so I was glad to learn more about the other side directly from the people who work there.</p>
 
 <h2><svg aria-hidden="true"><use href="#t-leaf"/></svg>Gandhinagar and the campus</h2>
-<p>Gandhinagar is the capital of Gujarat, and a planned city: numbered sectors, wide roads and a lot of trees. I liked it. The DA-IICT campus, now Dhirubhai Ambani University, is beautiful, and I enjoyed simply being there between sessions. The accommodation was good too, which makes conference days much easier.</p>
+<p>Gandhinagar is the capital of Gujarat, and a planned city: numbered sectors, wide roads and a lot of trees. I liked it. The DA-IICT campus, now Dhirubhai Ambani University, is beautiful and green, with peacocks walking around, and I enjoyed simply being there between sessions. The accommodation was good too, which makes conference days much easier.</p>
 
-<!-- PHOTOS: copy the files into this folder, fix the names below, then delete this line and the arrow line
-<div class="photos flip">
-  <img src="campus-1.jpg" alt="DESCRIBE">
-  <img src="campus-2.jpg" alt="DESCRIBE">
-  <img src="campus-3.jpg" alt="DESCRIBE">
+<div class="photos">
+  <img src="peacock-lawn.jpg" alt="A peacock walking on the campus lawn">
+  <img src="peacock-pond.jpg" alt="A peacock at the lily pond, with CODS signs behind it">
 </div>
--->
 
 <h2><svg aria-hidden="true"><use href="#t-steps"/></svg>A banquet and a stepwell</h2>
 <p>The banquet dinner was at the Radisson in GIFT City. After the sessions, it was good to sit down with people over food, without slides or posters.</p>
+<div class="photos">
+  <img src="banquet.jpg" alt="The banquet hall with chandeliers">
+  <img src="gift-city.jpg" alt="GIFT City Club lit up at night">
+</div>
+
 <p>There was also an excursion to the Adalaj stepwell, just outside the city. It was built at the end of the 15th century and goes five storeys down into the ground, with carved sandstone pillars and walls at every level. From outside you see very little of it. Then you walk down the steps, and the carvings keep going, all the way to the water.</p>
 
-<!-- PHOTOS: copy the files into this folder, fix the names below, then delete this line and the arrow line
-<div class="photos">
-  <img src="adalaj-1.jpg" alt="DESCRIBE">
-  <img src="adalaj-2.jpg" alt="DESCRIBE">
-  <img src="banquet.jpg" alt="DESCRIBE">
+<div class="photos trio">
+  <img src="adalaj-entrance.jpg" alt="Carved pillars and storeys at the entrance of the Adalaj stepwell">
+  <img src="adalaj-me.jpg" alt="Me on the steps of the Adalaj stepwell">
+  <img src="adalaj-shaft.jpg" alt="Looking up through the storeys of the stepwell">
 </div>
--->
 
 <h2><svg aria-hidden="true"><use href="#t-arch"/></svg>Thank you</h2>
 <p>I am grateful to the CODS 2026 committee for organizing the conference, and for the travel grant that supported my visit. Thank you also to my co-authors, and to everyone who came to the talk, stopped by the poster or shared a conversation.</p>
