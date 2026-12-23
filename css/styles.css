@@ -511,13 +511,80 @@ html {
 }
 
 .blog-post figure {
-  margin: 24px 0;
+  margin: 0;
 }
 
-.blog-post img {
+/* Figure collage: two small figures stacked beside a tall one */
+.figures {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 10px;
+  margin: 28px 0;
+}
+
+.figures figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+  background: rgba(90, 141, 152, 0.09);
+  border-radius: 4px;
+}
+
+.figures .tall {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.figures svg {
   display: block;
   width: 100%;
   height: auto;
+  font-size: 12px;
+  fill: currentColor;
+}
+
+.figures .b { font-weight: bold; }
+.figures .ln { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.figures .grid { fill: none; stroke: currentColor; opacity: 0.15; }
+.figures .err { stroke: #c4604a; }
+.figures .errf { fill: #c4604a; }
+.figures .ok { stroke: #4f9a78; }
+
+/* Photo collage: layout follows the number of photos (1 to 4) */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 130px;
+  gap: 6px;
+  margin: 28px 0;
+}
+
+.photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  grid-column: span 3;
+}
+
+.photos img:only-child { grid-column: 1 / -1; grid-row: span 2; }
+
+/* 2: side by side, uneven */
+.photos img:first-child:nth-last-child(2) { grid-column: span 4; grid-row: span 2; }
+.photos img:first-child:nth-last-child(2) + img { grid-column: span 2; grid-row: span 2; }
+
+/* 3: one large, two stacked; "flip" puts the large one on the right */
+.photos img:first-child:nth-last-child(3) { grid-column: 1 / span 4; grid-row: 1 / span 2; }
+.photos img:first-child:nth-last-child(3) ~ img { grid-column: 5 / span 2; }
+.photos.flip img:first-child:nth-last-child(3) { grid-column: 3 / span 4; }
+.photos.flip img:first-child:nth-last-child(3) ~ img { grid-column: 1 / span 2; }
+
+@media (max-width: 600px) {
+  .figures { grid-template-columns: 1fr; }
+  .figures .tall { grid-column: 1; grid-row: auto; order: 1; }
+  .figures .tall svg { max-width: 280px; margin: 0 auto; }
+  .photos { grid-auto-rows: 100px; }
 }
 
 .blog-post figcaption,

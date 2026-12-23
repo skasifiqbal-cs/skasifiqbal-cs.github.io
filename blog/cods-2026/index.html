@@ -91,20 +91,43 @@
         <h1>My CODS 2026 experience: a talk, a beautiful campus and a lot of good conversations</h1>
         <p class="blog-date">December 2026</p>
 <p>This December I attended CODS 2026 at DA-IICT in Gandhinagar. I went to present a paper, and came back with much more than a finished talk. This is a short account of my time there.</p>
-<!-- PHOTO: conference banner or you with your badge. Put the file in this folder, then: <figure><img src="FILE.jpg" alt="DESCRIPTION"></figure> -->
+<!-- PHOTOS <div class="photos"><img src="banner.jpg" alt="DESCRIBE" loading="lazy"><img src="badge.jpg" alt="DESCRIBE" loading="lazy"></div> -->
 
 <h2>Presenting our work</h2>
 <p>I presented our paper, "An Evaluation of LLM-Modulo Framework on Multi-Agent Planning", joint work with Mir Md Sajid Sarwar and Rajarshi Ray.</p>
 <p>The oral presentation was five minutes long. That is very little time to explain planning, multi-agent coordination and our results to a room with many different backgrounds. Preparing for it made me decide what the paper is really about: one question, one picture and one message.</p>
-<!-- PHOTO: you giving the talk. Put the file in this folder, then: <figure><img src="FILE.jpg" alt="DESCRIPTION"></figure> -->
+<!-- PHOTOS <div class="photos"><img src="talk-1.jpg" alt="DESCRIBE" loading="lazy"><img src="talk-2.jpg" alt="DESCRIBE" loading="lazy"><img src="poster.jpg" alt="DESCRIBE" loading="lazy"></div> -->
 
 <p>I also had a poster, which is a very different way to present. A talk goes in one direction. At a poster, the other person can stop you, ask why, and take the conversation somewhere you had not planned.</p>
 <h2>A bit about the paper</h2>
 <p>The question is simple to state: can a large language model (LLM) plan for a team of agents, if a checker verifies every plan it writes?</p>
 <p>A plan is a sequence of actions that reaches a goal, such as: load the box, drive to B, unload. The order matters, because each action needs certain things to be true before it can run. With a team it gets harder, since one agent often has to wait for something another agent does. We call this a hand-off.</p>
-<figure><img alt="Agent A brings the box, and only then can agent B lift it" src="handoff.png" /><figcaption>Agent A brings the box, and only then can agent B lift it</figcaption></figure>
 <p>In our setup, called LLM-Modulo, the LLM writes a full plan and a checker goes through it step by step. If something is wrong, the first error goes back to the LLM, which gets up to three more tries. We tested this on 197 multi-agent planning tasks and compared it with a classical planner in two settings, optimal and fast.</p>
-<figure><img alt="Tasks solved against plan length for the three planners" src="tradeoff.png" /><figcaption>Tasks solved against plan length for the three planners</figcaption></figure>
+<div class="figures">
+<figure><svg viewBox="0 0 330 118" role="img" aria-label="Robot A brings a box. Once the box is there, robot B can lift it.">
+<g transform="translate(40 0)"><path d="M0 34v-8" class="ln"/><circle cy="24" r="2.5" fill="#5A8D98"/><rect x="-13" y="34" width="26" height="19" rx="3" fill="#5A8D98" opacity=".5"/><circle cx="-5" cy="43" r="2" fill="currentColor"/><circle cx="5" cy="43" r="2" fill="currentColor"/><rect x="-18" y="56" width="36" height="28" rx="2" fill="#5A8D98"/><circle cx="-11" cy="89" r="4.5" fill="currentColor"/><circle cx="11" cy="89" r="4.5" fill="currentColor"/><path d="M18 68h12" class="ln"/><path d="M30 60h20v17h-20zM40 60v17" class="ln"/></g>
+<path d="M108 69h114" class="ln err"/><path d="M222 65l7 4-7 4z" class="errf"/>
+<text x="168" y="60" text-anchor="middle" class="errf">box is here</text>
+<g transform="translate(286 0)"><path d="M0 34v-8" class="ln"/><circle cy="24" r="2.5" fill="#d08a4e"/><rect x="-13" y="34" width="26" height="19" rx="3" fill="#d08a4e" opacity=".5"/><circle cx="-5" cy="43" r="2" fill="currentColor"/><circle cx="5" cy="43" r="2" fill="currentColor"/><rect x="-18" y="56" width="36" height="28" rx="2" fill="#d08a4e"/><circle cx="-11" cy="89" r="4.5" fill="currentColor"/><circle cx="11" cy="89" r="4.5" fill="currentColor"/><path d="M-18 68l-12 -9" class="ln"/><path d="M-42 42h20v17h-20zM-32 42v17" class="ln"/></g>
+<text x="40" y="112" text-anchor="middle">A brings</text><text x="286" y="112" text-anchor="middle">B lifts</text></svg><figcaption>A hand-off: B has to wait for A.</figcaption></figure>
+<figure class="tall"><svg viewBox="0 0 280 300" role="img" aria-label="Tasks solved against plan length. Optimal: 41 percent, 1.00 times the shortest. LLM with checker: 73 percent, 1.29 times. Fast: 92 percent, 1.66 times.">
+<text x="8" y="14">tasks solved</text>
+<path d="M40 26V252H270" class="ln"/><path d="M40 139.500H270M40 27H270" class="grid"/>
+<text x="34" y="31" text-anchor="end">100</text><text x="34" y="144" text-anchor="end">50</text><text x="34" y="256" text-anchor="end">0</text>
+<text x="65" y="269" text-anchor="middle">1x</text><text x="165" y="269" text-anchor="middle">1.4x</text><text x="265" y="269" text-anchor="middle">1.8x</text>
+<text x="155" y="290" text-anchor="middle">plan length vs. shortest</text>
+<circle cx="65" cy="159.750" r="6" fill="#8a949b"/><text x="77" y="164">optimal 41%</text>
+<circle cx="137.500" cy="87.750" r="9" fill="#5A8D98"/><text x="137" y="113" text-anchor="middle" class="b">LLM + checker 73%</text>
+<circle cx="230" cy="45" r="6" fill="#d08a4e"/><text x="218" y="50" text-anchor="end">fast 92%</text></svg><figcaption>The three planners, 197 tasks.</figcaption></figure>
+<figure><svg viewBox="0 0 330 118" role="img" aria-label="The LLM sends a plan to the checker. The checker accepts it or sends the first error back.">
+<rect x="8" y="22" width="72" height="34" rx="4" class="ln"/><text x="44" y="43" text-anchor="middle" class="b">LLM</text>
+<path d="M80 39h60" class="ln"/><path d="M140 35l7 4-7 4z" fill="currentColor"/><text x="112" y="31" text-anchor="middle">plan</text>
+<rect x="148" y="22" width="84" height="34" rx="4" class="ln"/><text x="190" y="43" text-anchor="middle" class="b">checker</text>
+<path d="M232 39h30" class="ln"/><path d="M262 35l7 4-7 4z" fill="currentColor"/>
+<circle cx="288" cy="39" r="15" class="ln ok"/><path d="M281 39l5 6 9-11" class="ln ok"/><text x="288" y="72" text-anchor="middle">valid</text>
+<path d="M190 56v28H44V64" class="ln err"/><path d="M40 64l4-7 4 7z" class="errf"/>
+<text x="117" y="102" text-anchor="middle" class="errf">step 2: truck not at A</text></svg><figcaption>The checker sends the first error back.</figcaption></figure>
+</div>
 <ul>
 <li><strong>The LLM lands in between.</strong> It solved 73% of the tasks, against 41% for the optimal planner and 92% for the fast one. Its plans were 29% longer than the shortest possible, against 66% for the fast planner. It was also the slowest of the three.</li>
 <li><strong>The checker matters.</strong> With a single try and no feedback, the same LLM solved only 49%.</li>
@@ -112,7 +135,7 @@
 </ul>
 <h2>The DA-IICT campus</h2>
 <p>The conference was held on the DA-IICT campus, and it is beautiful. I enjoyed simply being there between sessions, and it was a lovely setting for a conference.</p>
-<!-- PHOTO: the campus. Put the file in this folder, then: <figure><img src="FILE.jpg" alt="DESCRIPTION"></figure> -->
+<!-- PHOTOS <div class="photos flip"><img src="campus-1.jpg" alt="DESCRIBE" loading="lazy"><img src="campus-2.jpg" alt="DESCRIBE" loading="lazy"><img src="campus-3.jpg" alt="DESCRIBE" loading="lazy"></div> -->
 
 <h2>Talking to people about research</h2>
 <p>The part I enjoyed most was talking to people about research, both theirs and mine. Reading papers tells you what someone did. Talking to them tells you why they chose the problem and what they want to try next.</p>
@@ -121,7 +144,7 @@
 <p>CODS brings academia and industry together, and I got to interact with people from companies such as Google, Amazon, Adobe and Dolby. We talked about the opportunities there. As a PhD student, it is easy to see only the academic side of research, so I was glad to learn more about the other side directly from the people who work there.</p>
 <h2>Dinner at GIFT City</h2>
 <p>The banquet dinner was at the Radisson in GIFT City. After the sessions, it was good to sit down with people over food, without slides or posters.</p>
-<!-- PHOTO: the banquet. Put the file in this folder, then: <figure><img src="FILE.jpg" alt="DESCRIPTION"></figure> -->
+<!-- PHOTOS <div class="photos"><img src="banquet-1.jpg" alt="DESCRIBE" loading="lazy"><img src="banquet-2.jpg" alt="DESCRIBE" loading="lazy"></div> -->
 
 <h2>Thank you</h2>
 <p>I am grateful to the CODS 2026 committee for organizing the conference, and for the travel grant that supported my visit. Thank you also to my co-authors, and to everyone who came to the talk, stopped by the poster or shared a conversation.</p>
