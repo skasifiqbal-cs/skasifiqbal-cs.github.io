@@ -26,48 +26,45 @@
 @font-face { font-family: "Source Serif 4"; font-weight: 400 700; font-display: swap; src: url(../fonts/SourceSerif4.woff2) format("woff2"); }
 @font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/SourceSerif4-italic.woff2) format("woff2"); }
 
-:root { --ink: #1d1d1b; --grey: #6b6a66; --line: #e4e2dc; --panel: #fbfaf7; --link: #0b5c8a; --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; }
+:root { --ink: #1d1d1b; --grey: #6b6a66; --line: #e4e2dc; --link: #0b5c8a; --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; }
 * { box-sizing: border-box; }
 body { margin: 0; background: #fff; color: var(--ink); font: 19px/1.6 "Source Serif 4", Georgia, serif; }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
-/* One reading column; collages are a little wider than the text */
-.top, article > * { width: min(680px, 100% - 40px); margin-inline: auto; }
-article > .photos, article > .figures { width: min(880px, 100% - 40px); }
+/* One column. Everything stays inside it. */
+.top, article { width: min(720px, 100% - 40px); margin-inline: auto; }
+img, svg { max-width: 100%; }
 
 .top { display: flex; justify-content: space-between; padding: 22px 0; font: 500 15px/1.4 var(--sans); }
 .top a { color: var(--grey); text-decoration: none; }
 .top a:hover { color: var(--ink); }
 
 h1, h2, h3 { font-family: var(--sans); text-wrap: balance; }
-h1 { margin-block: 36px 16px; font-size: clamp(32px, 5vw, 42px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; }
+h1 { margin-block: 32px 16px; font-size: clamp(32px, 5vw, 42px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; }
 h2 { margin-block: 48px 12px; font-size: 25px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
 p { margin-block: 0 18px; }
 .byline { display: flex; align-items: center; gap: 12px; margin-block: 0 32px; font: 15px/1.4 var(--sans); color: var(--grey); }
 .byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 .byline b { display: block; font-weight: 600; color: var(--ink); }
 
-ul { padding-left: 22px; margin-block: 0 18px; }
-li { margin-bottom: 8px; }
-.group { margin-block: 26px 0; font: 600 16px/1.4 var(--sans); color: var(--grey); }
+/* Tiles: the strip on top, and one beside each heading */
+.strip { display: block; width: 100%; height: auto; border-radius: 6px; }
+h2 { display: flex; align-items: center; gap: 12px; }
+h2 svg { flex: none; width: 30px; height: 30px; border-radius: 5px; }
 
-/* Keynotes and tutorials */
-.talks { list-style: none; padding: 0; margin-block: 8px 0; }
-.talks li { margin: 0; padding: 14px 0; border-top: 1px solid var(--line); }
-.talks h3 { margin: 0; font-size: 18px; line-height: 1.35; font-weight: 600; }
-.talks p { margin: 4px 0 0; font-size: 17px; line-height: 1.5; }
-.talks .who { margin-top: 2px; font: 15px/1.45 var(--sans); color: var(--grey); }
-
-/* Figures from the slides: two stacked on the left, the chart on the right */
-.figures { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; margin-block: 28px; }
-.figures figure { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; margin: 0; padding: 18px; background: var(--panel); border-radius: 6px; }
-.figures figure:last-child { grid-column: 2; grid-row: 1 / span 2; }
-.figures img { display: block; width: 100%; margin-block: auto; }
-figcaption { font: 14px/1.4 var(--sans); color: var(--grey); }
+/* Figures from the slides, on tinted panels */
+.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block: 28px; }
+.figures figure { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 18px; border-radius: 6px; }
+.figures .wide { grid-column: 1 / -1; }
+.figures img { display: block; width: 100%; margin-block: auto; mix-blend-mode: multiply; }
+.figures .wide img { max-width: 560px; margin-inline: auto; }
+.blue { background: #dcebf5; } .peach { background: #fbe4d3; } .sand { background: #fbf0cd; }
+figcaption { font: 15px/1.4 var(--sans); }
+figcaption b { display: block; font-size: 17px; font-weight: 700; }
 
 /* Photo collage. 2 photos: wide + narrow. 3 photos: one large + two stacked. "flip" mirrors it. */
-.photos { display: grid; grid-template-columns: 2fr 1fr; grid-auto-rows: 190px; gap: 8px; margin-block: 28px; }
+.photos { display: grid; grid-template-columns: 2fr 1fr; grid-auto-rows: 160px; gap: 8px; margin-block: 28px; }
 .photos.flip { grid-template-columns: 1fr 2fr; }
 .photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
 .photos img:first-child, .photos img:nth-child(2):last-child { grid-row: span 2; }
@@ -79,17 +76,19 @@ figcaption { font: 14px/1.4 var(--sans); color: var(--grey); }
   body { font-size: 18px; }
   h1 { margin-top: 20px; }
   .figures { grid-template-columns: minmax(0, 1fr); }
-  .figures figure:last-child { grid-column: 1; grid-row: auto; }
   .photos { grid-auto-rows: 110px; gap: 6px; }
 }
   </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="t-steps" viewBox="0 0 40 40"><rect width="40" height="40" fill="#dcebf5"/><path d="M0 0h10v10h10v10h10v10h10v10H0z" fill="#1b75b0"/></symbol><symbol id="t-quarter" viewBox="0 0 40 40"><rect width="40" height="40" fill="#fbe4d3"/><path d="M0 40V0a40 40 0 0 1 40 40z" fill="#e07b39"/></symbol><symbol id="t-sun" viewBox="0 0 40 40"><rect width="40" height="40" fill="#fbf0cd"/><circle cx="20" cy="20" r="13" fill="#f3c75f"/></symbol><symbol id="t-leaf" viewBox="0 0 40 40"><rect width="40" height="40" fill="#d8ece7"/><path d="M0 40V20A20 20 0 0 1 20 0h20v20a20 20 0 0 1-20 20z" fill="#2f8f7f"/></symbol><symbol id="t-halves" viewBox="0 0 40 40"><rect width="40" height="40" fill="#fbf0cd"/><path d="M0 0a20 20 0 0 0 40 0zM0 40a20 20 0 0 1 40 0z" fill="#e07b39"/></symbol><symbol id="t-tri" viewBox="0 0 40 40"><rect width="40" height="40" fill="#dcebf5"/><path d="M0 0h40L0 40z" fill="#1b75b0"/></symbol><symbol id="t-arch" viewBox="0 0 40 40"><rect width="40" height="40" fill="#fbe4d3"/><path d="M6 40V20a14 14 0 0 1 28 0v20z" fill="#e07b39"/><path d="M13 40V22a7 7 0 0 1 14 0v18z" fill="#fbe4d3"/></symbol></svg>
 <nav class="top"><a href="../../index.html">Sk Asif Iqbal</a><a href="../index.html">All posts</a></nav>
 
 <!-- The post starts here. Edit the words between the tags. -->
 <article>
+
+<svg class="strip" viewBox="0 0 480 40" aria-hidden="true"><use href="#t-steps" x="0" width="40" height="40"/><use href="#t-sun" x="40" width="40" height="40"/><use href="#t-quarter" x="80" width="40" height="40"/><use href="#t-leaf" x="120" width="40" height="40"/><use href="#t-arch" x="160" width="40" height="40"/><use href="#t-tri" x="200" width="40" height="40"/><use href="#t-halves" x="240" width="40" height="40"/><use href="#t-steps" x="280" width="40" height="40"/><use href="#t-leaf" x="320" width="40" height="40"/><use href="#t-sun" x="360" width="40" height="40"/><use href="#t-quarter" x="400" width="40" height="40"/><use href="#t-arch" x="440" width="40" height="40"/></svg>
 
 <h1>My CODS 2026 experience: a&nbsp;talk, a beautiful campus and a lot of good conversations</h1>
 <div class="byline"><img src="../../images/profile.jpg" alt=""><span><b>Sk Asif Iqbal</b>13 to 16 December 2026, Gandhinagar</span></div>
@@ -103,7 +102,7 @@ figcaption { font: 14px/1.4 var(--sans); color: var(--grey); }
 </div>
 -->
 
-<h2>Presenting our work</h2>
+<h2><svg aria-hidden="true"><use href="#t-quarter"/></svg>Presenting our work</h2>
 <p>I presented our paper, "An Evaluation of LLM-Modulo Framework on Multi-Agent Planning", joint work with Dr. Mir Md Sajid Sarwar and Dr. Rajarshi Ray.</p>
 <p>The oral presentation was five minutes long. That is very little time to explain planning, multi-agent coordination and our results to a room with many different backgrounds. Preparing for it made me decide what the paper is really about: one question, one picture and one message.</p>
 <p>I also had a poster, which is a very different way to present. A talk goes in one direction. At a poster, the other person can stop you, ask why, and take the conversation somewhere you had not planned.</p>
@@ -116,46 +115,31 @@ figcaption { font: 14px/1.4 var(--sans); color: var(--grey); }
 </div>
 -->
 
-<h2>A bit about the paper</h2>
+<h2><svg aria-hidden="true"><use href="#t-tri"/></svg>A bit about the paper</h2>
 <p>The question is simple to state: can a large language model (LLM) plan for a team of agents, if a checker verifies every plan it writes?</p>
 <p>A plan is a sequence of actions that reaches a goal, such as: load the box, drive to B, unload. The order matters, because each action needs certain things to be true before it can run. With a team it gets harder, since one agent often has to wait for something another agent does. We call this a hand-off.</p>
 <p>In our setup, called LLM-Modulo, the LLM writes a full plan and a checker goes through it step by step. If something is wrong, the first error goes back to the LLM, which gets up to three more tries. We tested this on 197 multi-agent planning tasks and compared it with a classical planner in two settings, optimal and fast.</p>
 
 <div class="figures">
-  <figure><img src="handoff.png" alt="Agent A brings the box, and only then can agent B lift it"><figcaption>A hand-off: B has to wait for A.</figcaption></figure>
-  <figure><img src="loop.png" alt="The LLM writes a plan and the checker sends back the first error"><figcaption>The checker sends the first error back to the LLM.</figcaption></figure>
-  <figure><img src="tradeoff.png" alt="Tasks solved against plan length: LLM-Modulo lies between the optimal and the fast planner"><figcaption>LLM-Modulo lands between the two classical planners.</figcaption></figure>
+  <figure class="wide blue"><figcaption><b>The loop</b> The LLM writes a plan, and the checker sends the first error back.</figcaption><img src="loop.png" alt="The LLM writes a plan and the checker sends back the first error"></figure>
+  <figure class="peach"><figcaption><b>A hand-off</b> B has to wait until A has brought the box.</figcaption><img src="handoff.png" alt="Agent A brings the box, then agent B lifts it"></figure>
+  <figure class="sand"><figcaption><b>The result</b> LLM-Modulo lands between the two classical planners.</figcaption><img src="tradeoff.png" alt="Tasks solved against plan length: LLM-Modulo lies between the optimal and the fast planner"></figure>
 </div>
 
-<ul>
-<li><strong>The LLM lands in between.</strong> It solved 73% of the tasks, against 41% for the optimal planner and 92% for the fast one. Its plans were 29% longer than the shortest possible, against 66% for the fast planner. It was also the slowest of the three.</li>
-<li><strong>The checker matters.</strong> With a single try and no feedback, the same LLM solved only 49%.</li>
-<li><strong>Hand-offs are the weak point.</strong> In a family of tasks needing about 8 hand-offs per plan, it solved 78%. In one needing about 82, it solved 27%.</li>
-</ul>
+<p>The LLM solved <strong>73%</strong> of the tasks, against 41% for the optimal planner and 92% for the fast one. Its plans were 29% longer than the shortest possible, against 66% for the fast planner, though it was the slowest of the three. The checker matters: with a single try and no feedback, the same LLM solved only <strong>49%</strong>.</p>
+<p>Hand-offs are the weak point. In a family of tasks needing about 8 hand-offs per plan, it solved 78%. In one needing about 82, it solved 27%.</p>
 
-<h2>Insightful talks and tutorials</h2>
-<p>CODS brought in experts from very different areas, from biology to the theory of algorithms. The first day was for tutorials, and the next three days had five keynotes.</p>
-<p class="group">Keynotes</p>
-<ul class="talks">
-  <li><h3>AI, Work, and Human Ability</h3><p class="who">Nisheeth Vishnoi, Yale University</p><p>Uses mathematical models to ask when people hand work over to AI, and what happens to their own abilities when they keep doing it.</p></li>
-  <li><h3>AI for single-cell and spatial biology</h3><p class="who">Christina Leslie, Memorial Sloan Kettering Cancer Center</p><p>New models for how immune cells change over time, and for how tumours are organised in space.</p></li>
-  <li><h3>The Scaling Loop</h3><p class="who">Ganesh Ramakrishnan, IIT Bombay</p><p>What BharatGen learned from building language models for 22 Indian languages at four different sizes, with limited resources.</p></li>
-  <li><h3>From Papers to Impact: Reimagining Research in the Age of AI</h3><p class="who">Manohar Swaminathan, Microsoft Research India</p><p>A call to judge research by its importance and impact, and not by the number of papers.</p></li>
-  <li><h3>Coresets for efficient machine learning</h3><p class="who">Anirban Dasgupta, IIT Gandhinagar</p><p>How a small, well-chosen summary of the data can stand in for all of it when solving large problems.</p></li>
-</ul>
-<p class="group">Tutorials</p>
-<ul class="talks">
-  <li><h3>From Emergence World to a Governed Agent Factory</h3><p class="who">Pralhad Deshpande, Emergence AI</p><p>From simulated worlds of LLM agents to supervised agent teams that build software.</p></li>
-  <li><h3>Small and Efficient Language Models</h3><p class="who">Mayank Singh, IIT Gandhinagar</p><p>How small models became good enough to run on a laptop or a phone, and where they still fall short.</p></li>
-  <li><h3>Representation Learning for Temporal Graphs</h3><p class="who">Sundeep Prabhakar Chepuri, IISc</p><p>Learning from networks that keep changing over time.</p></li>
-  <li><h3>Tutorial on VLM Reasoning</h3><p class="who">R. Venkatesh Babu, IISc</p><p>How vision-language models reason about images, step by step in words or inside the model.</p></li>
-</ul>
+<h2><svg aria-hidden="true"><use href="#t-sun"/></svg>Insightful talks and tutorials</h2>
+<p>CODS brought in experts from very different areas, and their talks were a highlight of the conference. Three that stood out:</p>
+<p><strong>Ganesh Ramakrishnan</strong> (IIT Bombay) gave a keynote on BharatGen, which builds language models for 22 Indian languages. It was inspiring to hear how much a team can achieve with limited resources, and how small and big models can learn from each other.</p>
+<p><strong>Manohar Swaminathan</strong> (Microsoft Research India) spoke about moving from papers to impact. It was a bold and timely keynote, and a good reminder to ask why a piece of research matters.</p>
+<p><strong>Pralhad Deshpande</strong> (Emergence AI) presented a tutorial on teams of LLM agents, from simulated worlds to agents that build software together. It is close to my own work, and a wonderful look at where the field is going.</p>
 
-<h2>The people</h2>
+<h2><svg aria-hidden="true"><use href="#t-halves"/></svg>The people</h2>
 <p>The part I enjoyed most was talking to people about research, both theirs and mine. Reading papers tells you what someone did. Talking to them tells you why they chose the problem and what they want to try next. It was also useful to explain my own work to people outside planning, because you find out quickly which parts you can explain clearly.</p>
 <p>CODS also brings academia and industry together. I got to interact with people from companies such as Google, Amazon, Adobe and Dolby, and we talked about the opportunities there. As a PhD student, it is easy to see only the academic side of research, so I was glad to learn more about the other side directly from the people who work there.</p>
 
-<h2>Gandhinagar and the campus</h2>
+<h2><svg aria-hidden="true"><use href="#t-leaf"/></svg>Gandhinagar and the campus</h2>
 <p>Gandhinagar is the capital of Gujarat, and a planned city: numbered sectors, wide roads and a lot of trees. I liked it. The DA-IICT campus, now Dhirubhai Ambani University, is beautiful, and I enjoyed simply being there between sessions. The accommodation was good too, which makes conference days much easier.</p>
 
 <!-- PHOTOS: copy the files into this folder, fix the names below, then delete this line and the arrow line
@@ -166,7 +150,7 @@ figcaption { font: 14px/1.4 var(--sans); color: var(--grey); }
 </div>
 -->
 
-<h2>A banquet and a stepwell</h2>
+<h2><svg aria-hidden="true"><use href="#t-steps"/></svg>A banquet and a stepwell</h2>
 <p>The banquet dinner was at the Radisson in GIFT City. After the sessions, it was good to sit down with people over food, without slides or posters.</p>
 <p>There was also an excursion to the Adalaj stepwell, just outside the city. It was built at the end of the 15th century and goes five storeys down into the ground, with carved sandstone pillars and walls at every level. From outside you see very little of it. Then you walk down the steps, and the carvings keep going, all the way to the water.</p>
 
@@ -178,11 +162,11 @@ figcaption { font: 14px/1.4 var(--sans); color: var(--grey); }
 </div>
 -->
 
-<h2>Thank you</h2>
+<h2><svg aria-hidden="true"><use href="#t-arch"/></svg>Thank you</h2>
 <p>I am grateful to the CODS 2026 committee for organizing the conference, and for the travel grant that supported my visit. Thank you also to my co-authors, and to everyone who came to the talk, stopped by the poster or shared a conversation.</p>
 <p>If we met at CODS, or if you work on planning, language models or multi-agent systems, I would be happy to stay in touch.</p>
 
-<p class="end">Code for our paper: <a href="https://github.com/skasifiqbal-cs/llm-modulo-map">llm-modulo-map on GitHub</a>. Talk and tutorial details are from the <a href="https://ikdd.acm.org/cods-2026/keynotes.php">CODS 2026 website</a>.</p>
+<p class="end">Code for our paper: <a href="https://github.com/skasifiqbal-cs/llm-modulo-map">llm-modulo-map on GitHub</a>.</p>
 
 </article>
 
