@@ -489,3 +489,44 @@ body.terminal-dark .highlight {
 html {
   scroll-behavior: smooth;
 }
+
+/* Blog posts */
+.blog-post {
+  line-height: 1.6;
+}
+
+.blog-post h1,
+.blog-post h2 {
+  color: #5A8D98;
+  line-height: 1.3;
+}
+
+.blog-post h1 {
+  font-size: 1.4rem;
+}
+
+.blog-post h2 {
+  font-size: 1.15rem;
+  margin-top: 32px;
+}
+
+.blog-post figure {
+  margin: 24px 0;
+}
+
+.blog-post img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.blog-post figcaption,
+.blog-date {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+body.terminal-dark .blog-post h1,
+body.terminal-dark .blog-post h2 {
+  color: #89a7af;
+}

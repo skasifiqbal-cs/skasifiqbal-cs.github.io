@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YN6YYFP0HD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YN6YYFP0HD');
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My CODS 2026 experience: a talk, a beautiful campus and a lot of good conversations - Sk Asif Iqbal</title>
+  <meta name="description" content="Presenting our paper on LLMs for multi-agent planning at CODS 2026, DA-IICT Gandhinagar, and everything around it.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="My CODS 2026 experience: a talk, a beautiful campus and a lot of good conversations">
+  <meta property="og:description" content="Presenting our paper on LLMs for multi-agent planning at CODS 2026, DA-IICT Gandhinagar, and everything around it.">
+  <meta property="og:url" content="https://skasifiqbal-cs.github.io/blog/cods-2026/">
+  <meta property="og:image" content="https://skasifiqbal-cs.github.io/blog/cods-2026/tradeoff.png">
+  <link rel="icon" type="image/png" href="../../images/favicon.png">
+   
+  <style>
+    /* Prevent flash of wrong theme */
+    html {
+      background-color: #f4f7fa; /* Default to light background */
+    }
+    html.terminal-dark {
+      background-color: #1e2127;
+    }
+  </style>
+
+  <script>
+    // This script runs before any CSS is applied, ensuring the correct theme is set immediately.
+    (function() {
+      const preferredTheme = localStorage.getItem('theme') || 'terminal-light';
+      document.documentElement.className = preferredTheme;
+      
+      // If the theme is dark, adjust the background color to match
+      if (preferredTheme === 'terminal-dark') {
+        document.documentElement.style.backgroundColor = '#1e2127';
+      }
+    })();
+    </script>
+
+    <link rel="stylesheet" href="../../css/terminal.min.css">
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <div class="content-container">
+    <aside class="sidebar">
+      <div class="typing-name">
+        <span class="static-name"> > Sk Asif Iqbal</span><sppan class="cursor">|</span>
+        </div>
+        <!-- <img src="../../images/profile.jpg" alt="Profile Picture" class="profile-picture"> -->
+        <nav>
+          <ul class="nav-list">
+          <li><a href="../../index.html" class="nav-link">' About</a></li>
+          <li><a href="../../publications.html" class="nav-link"># Publications</a></li>
+          <li><a href="../../news.html" class="nav-link">! News</a></li>
+          <li><a href="../../blog/" class="nav-link">~ Blog</a></li>
+          <li><a href="../../miscellaneous.html" class="nav-link">&infintie; Miscellaneous</a></li>
+          <li><a href="../../cv-skasifiqbal.pdf" class="nav-link" target="_blank">* CV</a></li>
+          
+        </ul>
+      </nav>
+      <div class="social-section">
+        <div class="terminal-alert">
+          <p class="connect-title">[ Connect ]</p>
+          <ul class="social-links">
+            <li><a href="mailto:skasifiqbbal31@gmail.com" class="social-link">skasifiqbbal31@gmail.com</a></li>
+            <li><a href="https://github.com/skasifiqbal-cs" class="social-link" target="_blank">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/sk-asif-i-10a913118/" class="social-link" target="_blank">LinkedIn</a></li>
+            <li><a href="https://x.com/SkAsifIqbal19" class="social-link" target="_blank">Twitter</a></li>
+            <!-- <li><a href="https://scholar.google.com/citations?user=yourid" class="social-link">Google Scholar</a></li> -->
+          </ul>
+        </div>
+      </div>
+    </aside>
+    <button class="menu-button" onclick="toggleSidebar()">Menu</button>
+    
+    <main class="main-content">
+      <div class="toggle-container">
+        <button id="theme-toggle-button" class="theme-toggle">(o) Dark Mode</button>
+      </div>
+      <article class="blog-post">
+        <p><a href="../" class="publication-link">&lt; All posts</a></p>
+        <h1>My CODS 2026 experience: a talk, a beautiful campus and a lot of good conversations</h1>
+        <p class="blog-date">December 2026</p>
+<p>This December I attended CODS 2026 at DA-IICT in Gandhinagar. I went to present a paper, and came back with much more than a finished talk. This is a short account of my time there.</p>
+<!-- PHOTO: conference banner or you with your badge. Put the file in this folder, then: <figure><img src="FILE.jpg" alt="DESCRIPTION"></figure> -->
+
+<h2>Presenting our work</h2>
+<p>I presented our paper, "An Evaluation of LLM-Modulo Framework on Multi-Agent Planning", joint work with Mir Md Sajid Sarwar and Rajarshi Ray.</p>
+<p>The oral presentation was five minutes long. That is very little time to explain planning, multi-agent coordination and our results to a room with many different backgrounds. Preparing for it made me decide what the paper is really about: one question, one picture and one message.</p>
+<!-- PHOTO: you giving the talk. Put the file in this folder, then: <figure><img src="FILE.jpg" alt="DESCRIPTION"></figure> -->
+
+<p>I also had a poster, which is a very different way to present. A talk goes in one direction. At a poster, the other person can stop you, ask why, and take the conversation somewhere you had not planned.</p>
+<h2>A bit about the paper</h2>
+<p>The question is simple to state: can a large language model (LLM) plan for a team of agents, if a checker verifies every plan it writes?</p>
+<p>A plan is a sequence of actions that reaches a goal, such as: load the box, drive to B, unload. The order matters, because each action needs certain things to be true before it can run. With a team it gets harder, since one agent often has to wait for something another agent does. We call this a hand-off.</p>
+<figure><img alt="Agent A brings the box, and only then can agent B lift it" src="handoff.png" /><figcaption>Agent A brings the box, and only then can agent B lift it</figcaption></figure>
+<p>In our setup, called LLM-Modulo, the LLM writes a full plan and a checker goes through it step by step. If something is wrong, the first error goes back to the LLM, which gets up to three more tries. We tested this on 197 multi-agent planning tasks and compared it with a classical planner in two settings, optimal and fast.</p>
+<figure><img alt="Tasks solved against plan length for the three planners" src="tradeoff.png" /><figcaption>Tasks solved against plan length for the three planners</figcaption></figure>
+<ul>
+<li><strong>The LLM lands in between.</strong> It solved 73% of the tasks, against 41% for the optimal planner and 92% for the fast one. Its plans were 29% longer than the shortest possible, against 66% for the fast planner. It was also the slowest of the three.</li>
+<li><strong>The checker matters.</strong> With a single try and no feedback, the same LLM solved only 49%.</li>
+<li><strong>Hand-offs are the weak point.</strong> In a family of tasks needing about 8 hand-offs per plan, it solved 78%. In one needing about 82, it solved 27%.</li>
+</ul>
+<h2>The DA-IICT campus</h2>
+<p>The conference was held on the DA-IICT campus, and it is beautiful. I enjoyed simply being there between sessions, and it was a lovely setting for a conference.</p>
+<!-- PHOTO: the campus. Put the file in this folder, then: <figure><img src="FILE.jpg" alt="DESCRIPTION"></figure> -->
+
+<h2>Talking to people about research</h2>
+<p>The part I enjoyed most was talking to people about research, both theirs and mine. Reading papers tells you what someone did. Talking to them tells you why they chose the problem and what they want to try next.</p>
+<p>It was also useful to explain my own work to people outside planning. When you cannot rely on the usual terms, you find out quickly which parts you can explain clearly and which parts need more thought.</p>
+<h2>Meeting people from industry</h2>
+<p>CODS brings academia and industry together, and I got to interact with people from companies such as Google, Amazon, Adobe and Dolby. We talked about the opportunities there. As a PhD student, it is easy to see only the academic side of research, so I was glad to learn more about the other side directly from the people who work there.</p>
+<h2>Dinner at GIFT City</h2>
+<p>The banquet dinner was at the Radisson in GIFT City. After the sessions, it was good to sit down with people over food, without slides or posters.</p>
+<!-- PHOTO: the banquet. Put the file in this folder, then: <figure><img src="FILE.jpg" alt="DESCRIPTION"></figure> -->
+
+<h2>Thank you</h2>
+<p>I am grateful to the CODS 2026 committee for organizing the conference, and for the travel grant that supported my visit. Thank you also to my co-authors, and to everyone who came to the talk, stopped by the poster or shared a conversation.</p>
+<p>If we met at CODS, or if you work on planning, language models or multi-agent systems, I would be happy to stay in touch.</p>
+<p><em>The code for our paper is at <a class="publication-link" href="https://github.com/skasifiqbal-cs/llm-modulo-map">github.com/skasifiqbal-cs/llm-modulo-map</a>.</em></p>
+      </article>
+    </main>
+  </div>
+
+  <script src="../../js/scripts.js"></script>
+</body>
+</html>
