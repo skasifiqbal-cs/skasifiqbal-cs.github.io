@@ -22,202 +22,169 @@
   <meta property="og:image" content="https://skasifiqbal-cs.github.io/blog/cods-2026/tradeoff.png">
   <link rel="icon" type="image/png" href="../../images/favicon.png">
   <style>
-@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 400; font-stretch: 100%; font-display: swap; src: url(../fonts/BricolageGrotesque.woff2) format('woff2'); }
-@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 700; font-stretch: 100%; font-display: swap; src: url(../fonts/BricolageGrotesque.woff2) format('woff2'); }
-@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/Newsreader-italic.woff2) format('woff2'); }
-@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/Newsreader.woff2) format('woff2'); }
-@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/Newsreader.woff2) format('woff2'); }
-:root { --ink: #20243f; --indigo: #232a5c; --soft: #5d6385; --link: #2f5fa8; --gold: #f2b84b; }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400 700; font-display: swap; src: url(../fonts/HankenGrotesk.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 400 700; font-display: swap; src: url(../fonts/SourceSerif4.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/SourceSerif4-italic.woff2) format("woff2"); }
+
+:root { --ink: #1d1d1b; --grey: #6b6a66; --line: #e4e2dc; --panel: #fbfaf7; --link: #0b5c8a; --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #fff; color: var(--ink); font: 19px/1.65 "Newsreader", Georgia, serif; }
-h1, h2, .bar, .note { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; }
-a { color: var(--link); text-underline-offset: 3px; }
-a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+body { margin: 0; background: #fff; color: var(--ink); font: 19px/1.6 "Source Serif 4", Georgia, serif; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
-/* Top: the steps lead down into the page, like the stepwell */
-header { background: var(--indigo); color: #fff; }
-.wrap, main { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
-.bar { display: flex; justify-content: space-between; padding-top: 24px; font-size: 16px; }
-.bar a { color: #fff; text-decoration: none; }
-.bar a:hover { text-decoration: underline; }
-h1 { max-width: 17ch; margin: 88px 0 20px; font-size: clamp(38px, 6.4vw, 76px); line-height: 1.04; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
-.date { margin: 0; padding-bottom: 56px; color: var(--gold); }
-.steps { display: block; width: 100%; height: 130px; background: #fff; }
+/* One reading column; collages are a little wider than the text */
+.top, article > * { width: min(680px, 100% - 40px); margin-inline: auto; }
+article > .photos, article > .figures { width: min(880px, 100% - 40px); }
 
-/* Body: heading on the left, text on the right */
-main { padding-top: 56px; padding-bottom: 96px; }
-section { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 48px; margin-bottom: 72px; }
-section > div { grid-column: 2; }
-section p, section ul { max-width: 640px; margin: 0 0 1.1em; }
-.intro p { font-size: 25px; line-height: 1.5; }
-h2 { margin: 2px 0 0; font-size: 25px; line-height: 1.2; font-weight: 700; color: var(--indigo); text-wrap: balance; }
-ul { padding-left: 1.1em; }
-li { margin-bottom: 0.6em; }
-li::marker { color: var(--gold); }
-.note { font-size: 15px; color: var(--soft); }
+.top { display: flex; justify-content: space-between; padding: 22px 0; font: 500 15px/1.4 var(--sans); }
+.top a { color: var(--grey); text-decoration: none; }
+.top a:hover { color: var(--ink); }
 
-/* Collage: 2 = wide + narrow, 3 = one large + two stacked. Add "flip" to mirror it. */
-.photos { display: grid; grid-template-columns: 2fr 1fr; grid-auto-rows: 170px; gap: 10px; margin: 28px 0; }
+h1, h2, h3 { font-family: var(--sans); text-wrap: balance; }
+h1 { margin-block: 36px 16px; font-size: clamp(32px, 5vw, 42px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; }
+h2 { margin-block: 48px 12px; font-size: 25px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+p { margin-block: 0 18px; }
+.byline { display: flex; align-items: center; gap: 12px; margin-block: 0 32px; font: 15px/1.4 var(--sans); color: var(--grey); }
+.byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.byline b { display: block; font-weight: 600; color: var(--ink); }
+
+ul { padding-left: 22px; margin-block: 0 18px; }
+li { margin-bottom: 8px; }
+.group { margin-block: 26px 0; font: 600 16px/1.4 var(--sans); color: var(--grey); }
+
+/* Keynotes and tutorials */
+.talks { list-style: none; padding: 0; margin-block: 8px 0; }
+.talks li { margin: 0; padding: 14px 0; border-top: 1px solid var(--line); }
+.talks h3 { margin: 0; font-size: 18px; line-height: 1.35; font-weight: 600; }
+.talks p { margin: 4px 0 0; font-size: 17px; line-height: 1.5; }
+.talks .who { margin-top: 2px; font: 15px/1.45 var(--sans); color: var(--grey); }
+
+/* Figures from the slides: two stacked on the left, the chart on the right */
+.figures { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; margin-block: 28px; }
+.figures figure { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; margin: 0; padding: 18px; background: var(--panel); border-radius: 6px; }
+.figures figure:last-child { grid-column: 2; grid-row: 1 / span 2; }
+.figures img { display: block; width: 100%; margin-block: auto; }
+figcaption { font: 14px/1.4 var(--sans); color: var(--grey); }
+
+/* Photo collage. 2 photos: wide + narrow. 3 photos: one large + two stacked. "flip" mirrors it. */
+.photos { display: grid; grid-template-columns: 2fr 1fr; grid-auto-rows: 190px; gap: 8px; margin-block: 28px; }
 .photos.flip { grid-template-columns: 1fr 2fr; }
-.photos > * { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
-.photos > :first-child { grid-row: span 2; }
-.photos.flip > :first-child { grid-column: 2; grid-row: 1 / span 2; }
-.photos > :nth-child(2):last-child { grid-row: span 2; }
+.photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.photos img:first-child, .photos img:nth-child(2):last-child { grid-row: span 2; }
+.photos.flip img:first-child { grid-column: 2; grid-row: 1 / span 2; }
 
-/* Slides keep their full shape, nothing is cropped */
-.slides { grid-auto-rows: auto; align-items: start; margin-bottom: 10px; }
-.slides > * { height: auto; line-height: 0; border: 1px solid #d9dcea; overflow: hidden; }
-.slides img { width: 100%; height: auto; }
-.slides > :last-child { align-self: end; }
+.end { margin-top: 40px; margin-bottom: 80px; padding-top: 18px; border-top: 1px solid var(--line); font: 15px/1.5 var(--sans); color: var(--grey); }
 
-@media (max-width: 800px) {
-  section { display: block; margin-bottom: 52px; }
-  h2 { margin-bottom: 14px; }
-  h1 { margin-top: 56px; }
-  .steps { height: 70px; }
-  .intro p { font-size: 22px; }
+@media (max-width: 640px) {
+  body { font-size: 18px; }
+  h1 { margin-top: 20px; }
+  .figures { grid-template-columns: minmax(0, 1fr); }
+  .figures figure:last-child { grid-column: 1; grid-row: auto; }
   .photos { grid-auto-rows: 110px; gap: 6px; }
-  .slides { grid-auto-rows: auto; }
 }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <nav class="bar"><a href="../../index.html">Sk Asif Iqbal</a><a href="../index.html">All posts</a></nav>
-    <h1>My CODS 2026 experience: a talk, a beautiful campus and a lot of good conversations</h1>
-    <p class="date">December 2026</p>
-  </div>
-  <svg class="steps" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="20.5" fill="#232a5c"/><rect x="9" y="20" width="82" height="20.5" fill="#2f3a78"/><rect x="18" y="40" width="64" height="20.5" fill="#3f5296"/><rect x="27" y="60" width="46" height="20.5" fill="#4f78ae"/><rect x="36" y="80" width="28" height="20.5" fill="#6fb3bd"/></svg>
-</header>
+<nav class="top"><a href="../../index.html">Sk Asif Iqbal</a><a href="../index.html">All posts</a></nav>
 
-<!-- The text of the post starts here. Edit anything between the tags. -->
-<main>
-<section class="intro">
-<div>
+<!-- The post starts here. Edit the words between the tags. -->
+<article>
+
+<h1>My CODS 2026 experience: a&nbsp;talk, a beautiful campus and a lot of good conversations</h1>
+<div class="byline"><img src="../../images/profile.jpg" alt=""><span><b>Sk Asif Iqbal</b>13 to 16 December 2026, Gandhinagar</span></div>
+
 <p>This December I attended CODS 2026 at DA-IICT in Gandhinagar. I went to present a paper, and came back with much more than a finished talk. This is a short account of my time there.</p>
-<!-- PHOTOS: put the files in this folder, fix the names, then delete this line and the closing arrow line
+
+<!-- PHOTOS: copy the files into this folder, fix the names below, then delete this line and the arrow line
 <div class="photos">
-  <img src="banner.jpg" alt="DESCRIBE" loading="lazy">
-  <img src="badge.jpg" alt="DESCRIBE" loading="lazy">
+  <img src="banner.jpg" alt="DESCRIBE">
+  <img src="badge.jpg" alt="DESCRIBE">
 </div>
 -->
-</div>
-</section>
 
-<section>
 <h2>Presenting our work</h2>
-<div>
 <p>I presented our paper, "An Evaluation of LLM-Modulo Framework on Multi-Agent Planning", joint work with Dr. Mir Md Sajid Sarwar and Dr. Rajarshi Ray.</p>
 <p>The oral presentation was five minutes long. That is very little time to explain planning, multi-agent coordination and our results to a room with many different backgrounds. Preparing for it made me decide what the paper is really about: one question, one picture and one message.</p>
-<!-- PHOTOS: put the files in this folder, fix the names, then delete this line and the closing arrow line
+<p>I also had a poster, which is a very different way to present. A talk goes in one direction. At a poster, the other person can stop you, ask why, and take the conversation somewhere you had not planned.</p>
+
+<!-- PHOTOS: copy the files into this folder, fix the names below, then delete this line and the arrow line
 <div class="photos">
-  <img src="talk-1.jpg" alt="DESCRIBE" loading="lazy">
-  <img src="talk-2.jpg" alt="DESCRIBE" loading="lazy">
-  <img src="poster.jpg" alt="DESCRIBE" loading="lazy">
+  <img src="talk-1.jpg" alt="DESCRIBE">
+  <img src="talk-2.jpg" alt="DESCRIBE">
+  <img src="poster.jpg" alt="DESCRIBE">
 </div>
 -->
 
-<p>I also had a poster, which is a very different way to present. A talk goes in one direction. At a poster, the other person can stop you, ask why, and take the conversation somewhere you had not planned.</p>
-</div>
-</section>
-
-<section>
 <h2>A bit about the paper</h2>
-<div>
 <p>The question is simple to state: can a large language model (LLM) plan for a team of agents, if a checker verifies every plan it writes?</p>
 <p>A plan is a sequence of actions that reaches a goal, such as: load the box, drive to B, unload. The order matters, because each action needs certain things to be true before it can run. With a team it gets harder, since one agent often has to wait for something another agent does. We call this a hand-off.</p>
 <p>In our setup, called LLM-Modulo, the LLM writes a full plan and a checker goes through it step by step. If something is wrong, the first error goes back to the LLM, which gets up to three more tries. We tested this on 197 multi-agent planning tasks and compared it with a classical planner in two settings, optimal and fast.</p>
-<div class="photos slides">
-  <a href="tradeoff.png"><img src="tradeoff.png" alt="Slide: no planner is best on both tasks solved and plan length"></a>
-  <a href="handoff.png"><img src="handoff.png" alt="Slide: with several agents, one agent often needs what another has done"></a>
-  <a href="loop.png"><img src="loop.png" alt="Slide: the LLM writes a plan and the checker sends back the first error"></a>
+
+<div class="figures">
+  <figure><img src="handoff.png" alt="Agent A brings the box, and only then can agent B lift it"><figcaption>A hand-off: B has to wait for A.</figcaption></figure>
+  <figure><img src="loop.png" alt="The LLM writes a plan and the checker sends back the first error"><figcaption>The checker sends the first error back to the LLM.</figcaption></figure>
+  <figure><img src="tradeoff.png" alt="Tasks solved against plan length: LLM-Modulo lies between the optimal and the fast planner"><figcaption>LLM-Modulo lands between the two classical planners.</figcaption></figure>
 </div>
-<p class="note">Three slides from the talk. Click one to enlarge it.</p>
+
 <ul>
 <li><strong>The LLM lands in between.</strong> It solved 73% of the tasks, against 41% for the optimal planner and 92% for the fast one. Its plans were 29% longer than the shortest possible, against 66% for the fast planner. It was also the slowest of the three.</li>
 <li><strong>The checker matters.</strong> With a single try and no feedback, the same LLM solved only 49%.</li>
 <li><strong>Hand-offs are the weak point.</strong> In a family of tasks needing about 8 hand-offs per plan, it solved 78%. In one needing about 82, it solved 27%.</li>
 </ul>
-</div>
-</section>
 
-<section>
-<h2>Gandhinagar and the stay</h2>
-<div>
-<p>Gandhinagar is the capital of Gujarat, and a planned city: numbered sectors, wide roads and a lot of trees. I liked the city.</p>
-<p>The accommodation was good too. It is a small thing to mention, but a comfortable place to stay makes conference days much easier.</p>
-</div>
-</section>
+<h2>Insightful talks and tutorials</h2>
+<p>CODS brought in experts from very different areas, from biology to the theory of algorithms. The first day was for tutorials, and the next three days had five keynotes.</p>
+<p class="group">Keynotes</p>
+<ul class="talks">
+  <li><h3>AI, Work, and Human Ability</h3><p class="who">Nisheeth Vishnoi, Yale University</p><p>Uses mathematical models to ask when people hand work over to AI, and what happens to their own abilities when they keep doing it.</p></li>
+  <li><h3>AI for single-cell and spatial biology</h3><p class="who">Christina Leslie, Memorial Sloan Kettering Cancer Center</p><p>New models for how immune cells change over time, and for how tumours are organised in space.</p></li>
+  <li><h3>The Scaling Loop</h3><p class="who">Ganesh Ramakrishnan, IIT Bombay</p><p>What BharatGen learned from building language models for 22 Indian languages at four different sizes, with limited resources.</p></li>
+  <li><h3>From Papers to Impact: Reimagining Research in the Age of AI</h3><p class="who">Manohar Swaminathan, Microsoft Research India</p><p>A call to judge research by its importance and impact, and not by the number of papers.</p></li>
+  <li><h3>Coresets for efficient machine learning</h3><p class="who">Anirban Dasgupta, IIT Gandhinagar</p><p>How a small, well-chosen summary of the data can stand in for all of it when solving large problems.</p></li>
+</ul>
+<p class="group">Tutorials</p>
+<ul class="talks">
+  <li><h3>From Emergence World to a Governed Agent Factory</h3><p class="who">Pralhad Deshpande, Emergence AI</p><p>From simulated worlds of LLM agents to supervised agent teams that build software.</p></li>
+  <li><h3>Small and Efficient Language Models</h3><p class="who">Mayank Singh, IIT Gandhinagar</p><p>How small models became good enough to run on a laptop or a phone, and where they still fall short.</p></li>
+  <li><h3>Representation Learning for Temporal Graphs</h3><p class="who">Sundeep Prabhakar Chepuri, IISc</p><p>Learning from networks that keep changing over time.</p></li>
+  <li><h3>Tutorial on VLM Reasoning</h3><p class="who">R. Venkatesh Babu, IISc</p><p>How vision-language models reason about images, step by step in words or inside the model.</p></li>
+</ul>
 
-<section>
-<h2>The DA-IICT campus</h2>
-<div>
-<p>The conference was held on the DA-IICT campus, and it is beautiful. I enjoyed simply being there between sessions, and it was a lovely setting for a conference.</p>
-<!-- PHOTOS: put the files in this folder, fix the names, then delete this line and the closing arrow line
+<h2>The people</h2>
+<p>The part I enjoyed most was talking to people about research, both theirs and mine. Reading papers tells you what someone did. Talking to them tells you why they chose the problem and what they want to try next. It was also useful to explain my own work to people outside planning, because you find out quickly which parts you can explain clearly.</p>
+<p>CODS also brings academia and industry together. I got to interact with people from companies such as Google, Amazon, Adobe and Dolby, and we talked about the opportunities there. As a PhD student, it is easy to see only the academic side of research, so I was glad to learn more about the other side directly from the people who work there.</p>
+
+<h2>Gandhinagar and the campus</h2>
+<p>Gandhinagar is the capital of Gujarat, and a planned city: numbered sectors, wide roads and a lot of trees. I liked it. The DA-IICT campus, now Dhirubhai Ambani University, is beautiful, and I enjoyed simply being there between sessions. The accommodation was good too, which makes conference days much easier.</p>
+
+<!-- PHOTOS: copy the files into this folder, fix the names below, then delete this line and the arrow line
 <div class="photos flip">
-  <img src="campus-1.jpg" alt="DESCRIBE" loading="lazy">
-  <img src="campus-2.jpg" alt="DESCRIBE" loading="lazy">
-  <img src="campus-3.jpg" alt="DESCRIBE" loading="lazy">
+  <img src="campus-1.jpg" alt="DESCRIBE">
+  <img src="campus-2.jpg" alt="DESCRIBE">
+  <img src="campus-3.jpg" alt="DESCRIBE">
 </div>
 -->
-</div>
-</section>
 
-<section>
-<h2>Talking to people about research</h2>
-<div>
-<p>The part I enjoyed most was talking to people about research, both theirs and mine. Reading papers tells you what someone did. Talking to them tells you why they chose the problem and what they want to try next.</p>
-<p>It was also useful to explain my own work to people outside planning. When you cannot rely on the usual terms, you find out quickly which parts you can explain clearly and which parts need more thought.</p>
-</div>
-</section>
-
-<section>
-<h2>Meeting people from industry</h2>
-<div>
-<p>CODS brings academia and industry together, and I got to interact with people from companies such as Google, Amazon, Adobe and Dolby. We talked about the opportunities there. As a PhD student, it is easy to see only the academic side of research, so I was glad to learn more about the other side directly from the people who work there.</p>
-</div>
-</section>
-
-<section>
-<h2>An excursion to the Adalaj stepwell</h2>
-<div>
-<p>There was also an excursion to the Adalaj stepwell, just outside the city. It was built at the end of the 15th century and goes five storeys down into the ground, with carved sandstone pillars and walls at every level.</p>
-<p>From outside you see very little of it. Then you walk down the steps, and the carvings keep going, all the way to the water. It was a lovely way to see a bit of Gujarat's history.</p>
-<!-- PHOTOS: put the files in this folder, fix the names, then delete this line and the closing arrow line
-<div class="photos">
-  <img src="adalaj-1.jpg" alt="DESCRIBE" loading="lazy">
-  <img src="adalaj-2.jpg" alt="DESCRIBE" loading="lazy">
-  <img src="adalaj-3.jpg" alt="DESCRIBE" loading="lazy">
-</div>
--->
-</div>
-</section>
-
-<section>
-<h2>Dinner at GIFT City</h2>
-<div>
+<h2>A banquet and a stepwell</h2>
 <p>The banquet dinner was at the Radisson in GIFT City. After the sessions, it was good to sit down with people over food, without slides or posters.</p>
-<!-- PHOTOS: put the files in this folder, fix the names, then delete this line and the closing arrow line
+<p>There was also an excursion to the Adalaj stepwell, just outside the city. It was built at the end of the 15th century and goes five storeys down into the ground, with carved sandstone pillars and walls at every level. From outside you see very little of it. Then you walk down the steps, and the carvings keep going, all the way to the water.</p>
+
+<!-- PHOTOS: copy the files into this folder, fix the names below, then delete this line and the arrow line
 <div class="photos">
-  <img src="banquet-1.jpg" alt="DESCRIBE" loading="lazy">
-  <img src="banquet-2.jpg" alt="DESCRIBE" loading="lazy">
+  <img src="adalaj-1.jpg" alt="DESCRIBE">
+  <img src="adalaj-2.jpg" alt="DESCRIBE">
+  <img src="banquet.jpg" alt="DESCRIBE">
 </div>
 -->
-</div>
-</section>
 
-<section>
 <h2>Thank you</h2>
-<div>
 <p>I am grateful to the CODS 2026 committee for organizing the conference, and for the travel grant that supported my visit. Thank you also to my co-authors, and to everyone who came to the talk, stopped by the poster or shared a conversation.</p>
 <p>If we met at CODS, or if you work on planning, language models or multi-agent systems, I would be happy to stay in touch.</p>
-<p><em>The code for our paper is at <a href="https://github.com/skasifiqbal-cs/llm-modulo-map">github.com/skasifiqbal-cs/llm-modulo-map</a>.</em></p>
-</div>
-</section>
 
-</main>
+<p class="end">Code for our paper: <a href="https://github.com/skasifiqbal-cs/llm-modulo-map">llm-modulo-map on GitHub</a>. Talk and tutorial details are from the <a href="https://ikdd.acm.org/cods-2026/keynotes.php">CODS 2026 website</a>.</p>
+
+</article>
 
 </body>
 </html>
