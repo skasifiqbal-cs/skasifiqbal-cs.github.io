@@ -182,6 +182,17 @@ code {
   color: var(--grey);
 }
 .hero-meta svg { flex: none; height: 28px; width: auto; }
+.byline-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.byline-tiles {
+  flex: none;
+  height: 22px;
+  width: auto;
+}
 .byline {
   display: flex;
   align-items: center;
@@ -307,6 +318,7 @@ h3 {
   .masthead-band { margin-bottom: 24px; }
   .hero { padding: 22px 0 24px; }
   .hero-meta { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .byline-tiles { display: none; }
   .subtitle { font-size: 20px; margin-bottom: 20px; }
   .specimen {
     float: none;
@@ -363,9 +375,16 @@ h3 {
     </div>
     <h1>Visual design paradigms to explore later</h1>
     <p class="subtitle">A short field guide of movements, names, and search terms worth coming back to</p>
-    <div class="byline">
-      <img src="../../images/profile.jpg" alt="Sk Asif Iqbal">
-      <span><b>Sk Asif Iqbal</b>24 December 2026<span id="view-count" class="views" hidden></span></span>
+    <div class="byline-row">
+      <div class="byline">
+        <img src="../../images/profile.jpg" alt="Sk Asif Iqbal">
+        <span><b>Sk Asif Iqbal</b>24 December 2026<span id="view-count" class="views" hidden></span></span>
+      </div>
+      <svg class="byline-tiles" viewBox="0 0 132 40" data-tiles="trio" aria-hidden="true">
+        <use href="#t-quarter" x="0" y="0" width="40" height="40"/>
+        <use href="#t-leaf" x="46" y="0" width="40" height="40"/>
+        <use href="#t-steps" x="92" y="0" width="40" height="40"/>
+      </svg>
     </div>
   </div>
   <div class="hero-rule" aria-hidden="true"></div>
