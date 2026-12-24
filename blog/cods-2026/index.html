@@ -10,6 +10,8 @@
 
   gtag('config', 'G-YN6YYFP0HD');
 </script>
+<!-- Umami Analytics -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="d61d5a7e-603d-4300-9b8b-d816202fc22b"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,93 +28,518 @@
 @font-face { font-family: "Source Serif 4"; font-weight: 400 700; font-display: swap; src: url(../fonts/SourceSerif4.woff2) format("woff2"); }
 @font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/SourceSerif4-italic.woff2) format("woff2"); }
 
-:root { --ink: #1d1d1b; --grey: #6b6a66; --line: #e4e2dc; --link: #0b5c8a; --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; }
-* { box-sizing: border-box; }
-body { margin: 0; background: #fff; color: var(--ink); font: 19px/1.6 "Source Serif 4", Georgia, serif; }
-a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+:root {
+  --bg: #faf8f4;
+  --ink: #1c1b19;
+  --ink-soft: #3a3834;
+  --grey: #6d6a63;
+  --line: #e4dfd5;
+  --link: #0e5a85;
+  --link-hover: #083d5c;
+  --accent: #c96228;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+}
 
-/* One column. Everything stays inside it. */
-.top, article { width: min(720px, 100% - 40px); margin-inline: auto; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 19px/1.65 var(--serif);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+a:hover { color: var(--link-hover); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
 img, svg { max-width: 100%; }
 
-.top { display: flex; justify-content: space-between; padding: 22px 0; font: 500 15px/1.4 var(--sans); }
+/* Subtle top reading progress line */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* Wider 860px folio header on pure warm paper + terracotta-weighted divider */
+.masthead-band {
+  margin-bottom: 34px;
+}
+.top, .hero, .hero-rule {
+  width: min(860px, 100% - 40px);
+  margin-inline: auto;
+}
+.hero-rule {
+  position: relative;
+  height: 1px;
+  background: var(--line);
+}
+.hero-rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 64px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+/* Essay body stays strictly inside one calm 720px column */
+article {
+  width: min(720px, 100% - 40px);
+  margin-inline: auto;
+  padding-bottom: 72px;
+}
+
+/* Masthead */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0 16px;
+  border-bottom: 1px solid var(--line);
+  font: 500 14.5px/1.4 var(--sans);
+}
 .top a { color: var(--grey); text-decoration: none; }
 .top a:hover { color: var(--ink); }
+.top .brand { font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
 
-h1, h2, h3 { font-family: var(--sans); text-wrap: balance; }
-h1 { margin-block: 32px 16px; font-size: clamp(32px, 5vw, 42px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; }
-h2 { margin-block: 48px 12px; font-size: 25px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
-p { margin-block: 0 18px; }
-.byline { display: flex; align-items: center; gap: 12px; margin-block: 0 32px; font: 15px/1.4 var(--sans); color: var(--grey); }
-.byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-.byline b { display: block; font-weight: 600; color: var(--ink); }
+/* Typography */
+h1, h2, h3 { font-family: var(--sans); }
+h1 {
+  margin: 0 0 14px;
+  font-size: clamp(34px, 5vw, 47px);
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.subtitle {
+  margin: 0 0 26px;
+  max-width: 520px;
+  font: italic 23px/1.4 var(--serif);
+  color: var(--ink-soft);
+}
+h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  clear: both;
+  margin: 48px 0 14px;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+}
+h2 svg {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgba(28, 27, 25, 0.06);
+}
+p { margin: 0 0 17px; }
+p.lead {
+  font-size: 20.5px;
+  line-height: 1.58;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+}
 
-/* Title with the tiles stepping down beside it */
-.hero { position: relative; padding-top: 60px; }
-.tiles { position: absolute; top: 0; left: 0; width: 100%; height: auto; border-radius: 6px 6px 0 0; }
-.hero h1 { max-width: 556px; }
+/* Hero: wider editorial stage with sculptural 5-4-3-2-1 spaced tile staircase */
+.hero {
+  position: relative;
+  padding: 36px 0 34px;
+}
+.hero-tiles {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  width: 244px;
+  height: auto;
+}
+.hero-strip { display: none; }
 .hero > :not(svg) { position: relative; }
-@media (max-width: 780px) { .hero { padding-top: 0; } .tiles { position: static; display: block; aspect-ratio: 12 / 1; border-radius: 6px; } }
+.hero h1 { max-width: 520px; }
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 14.5px/1.4 var(--sans);
+  color: var(--grey);
+}
+.byline img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--line);
+}
+.byline b { display: block; font-weight: 600; color: var(--ink); }
+.byline .views { font-variant-numeric: tabular-nums; }
 
-/* One tile beside each heading */
-h2 { display: flex; align-items: center; gap: 12px; }
-h2 svg { flex: none; width: 30px; height: 30px; border-radius: 5px; }
+/* Quiet tile motifs separating narrative acts for visual depth */
+.tile-break {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  clear: both;
+  margin: 42px 0 -8px;
+}
+.tile-break::before,
+.tile-break::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.tile-break svg {
+  flex: none;
+  height: 20px;
+  width: auto;
+}
 
-/* Figures from the slides, on tinted panels */
-.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block: 28px; }
-.figures figure { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 18px; border-radius: 6px; }
-.figures .wide { grid-column: 1 / -1; }
-.figures img { display: block; width: 100%; margin-block: auto; mix-blend-mode: multiply; }
-.figures .wide img { max-width: 560px; margin-inline: auto; }
-.blue { background: #dcebf5; } .peach { background: #fbe4d3; } .sand { background: #fbf0cd; }
-figcaption { font: 15px/1.4 var(--sans); }
-figcaption b { display: block; font-size: 17px; font-weight: 700; }
+/* Photos strictly inside the 720px text column, matched to natural aspect ratios */
+.media { margin: 24px 0 26px; }
+.media figcaption {
+  margin-top: 8px;
+  font: 13.5px/1.42 var(--sans);
+  color: var(--grey);
+  text-align: center;
+}
 
-/* Photos: a pair is wide + narrow, "trio" is three upright, "aside" sits beside the text */
-.photos { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-block: 28px; }
-.photos img { width: 100%; height: 320px; object-fit: cover; border-radius: 6px; }
-.photos.trio { grid-template-columns: repeat(3, 1fr); }
-.aside { float: right; width: 250px; margin: 6px 0 14px 26px; border-radius: 6px; }
-.aside.wide { width: 330px; }
-h2 { clear: both; }
+.photos {
+  display: grid;
+  gap: 8px;
+}
+.photos.pair-venue  { grid-template-columns: 1.57fr 0.73fr; }
+.photos.pair-campus { grid-template-columns: 1.48fr 0.94fr; }
+.photos.pair-dinner { grid-template-columns: 1.40fr 0.86fr; }
+.photos.trio        { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-.end { margin-top: 40px; margin-bottom: 80px; padding-top: 18px; border-top: 1px solid var(--line); font: 15px/1.5 var(--sans); color: var(--grey); }
+.photos img,
+.aside-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(28, 27, 25, 0.06), inset 0 0 0 1px rgba(28, 27, 25, 0.08);
+  cursor: zoom-in;
+  transition: box-shadow 0.2s ease;
+}
+.photos.trio img { aspect-ratio: 4 / 5; }
+.photos img:hover,
+.aside-figure img:hover {
+  box-shadow: 0 5px 16px rgba(28, 27, 25, 0.11), inset 0 0 0 1px rgba(28, 27, 25, 0.08);
+}
 
-@media (max-width: 640px) {
-  body { font-size: 18px; }
-  h1 { margin-top: 20px; }
+/* Inline floated figures kept cleanly inside the 720px column */
+.aside-figure {
+  float: right;
+  width: 240px;
+  margin: 4px 0 12px 24px;
+}
+.aside-figure.wide-aside { width: 292px; }
+.aside-figure img { height: auto; }
+.aside-figure figcaption {
+  margin-top: 7px;
+  font: 13px/1.4 var(--sans);
+  color: var(--grey);
+}
+
+/* Compact 3-panel technical figures strictly inside the 720px column */
+.figures {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 10px;
+  margin: 24px 0 26px;
+}
+.figures figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 15px 18px 16px;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px rgba(28, 27, 25, 0.05);
+}
+.figures .span-all { grid-column: 1 / -1; }
+.figures img {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  margin-inline: auto;
+  mix-blend-mode: multiply;
+  cursor: zoom-in;
+}
+.figures .span-all img { max-width: 520px; }
+.figures .peach img { margin-block: auto; }
+.figures .sand img { width: auto; max-height: 172px; margin-block: auto; }
+
+.blue  { background: #dcebf5; }
+.peach { background: #fbe4d3; }
+.sand  { background: #fbf0cd; }
+
+.eyebrow {
+  display: block;
+  margin-bottom: 2px;
+  font: 600 11px/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(28, 27, 25, 0.54);
+}
+.figures figcaption {
+  font: 14px/1.4 var(--sans);
+  color: rgba(28, 27, 25, 0.78);
+}
+.figures figcaption b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Editorial pull quote in "The people" */
+.pullquote {
+  margin: 22px 0 24px;
+  padding: 5px 0 5px 20px;
+  border-left: 3px solid var(--accent);
+  font: italic 21px/1.46 var(--serif);
+  color: var(--ink);
+}
+
+/* Minimal editorial endnote — no boxes or pill buttons */
+.end-mark {
+  display: flex;
+  justify-content: center;
+  margin: 36px 0 24px;
+}
+.end-mark svg { height: 20px; width: auto; }
+
+.end {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font: 15px/1.6 var(--sans);
+  color: var(--grey);
+}
+.end p { margin: 0 0 12px; }
+.end-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px 24px;
+  font-size: 14.5px;
+}
+.end-links nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.end-links a {
+  color: var(--grey);
+  text-decoration: none;
+}
+.end-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.end-links .sep { color: var(--line); user-select: none; }
+
+/* Lightweight native click-to-zoom lightbox */
+dialog.lightbox {
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: min(94vw, 1120px);
+  max-height: 92vh;
+  overflow: visible;
+}
+dialog.lightbox::backdrop {
+  background: rgba(24, 23, 21, 0.84);
+  backdrop-filter: blur(4px);
+}
+dialog.lightbox .lb-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+dialog.lightbox img {
+  display: block;
+  max-width: min(92vw, 1080px);
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+dialog.lightbox .lb-cap {
+  font: 14px/1.4 var(--sans);
+  color: rgba(250, 248, 244, 0.88);
+  text-align: center;
+  max-width: 640px;
+}
+dialog.lightbox .lb-close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(28, 27, 25, 0.72);
+  color: #fff;
+  font: 22px/1 var(--sans);
+  cursor: pointer;
+}
+dialog.lightbox .lb-close:hover { background: rgba(28, 27, 25, 0.95); }
+
+/* Responsive tuning */
+@media (max-width: 760px) {
+  .masthead-band { margin-bottom: 26px; }
+  .hero { padding: 24px 0 28px; }
+  .hero-tiles { display: none; }
+  .hero-strip {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+  }
+  .hero h1, .subtitle { max-width: none; }
+  .subtitle { font-size: 20px; margin-bottom: 22px; }
+  .aside-figure,
+  .aside-figure.wide-aside {
+    float: none;
+    width: 100%;
+    margin: 18px 0 20px;
+  }
+  .aside-figure img {
+    max-height: 340px;
+    object-position: 50% 18%;
+  }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 18px; line-height: 1.62; }
+  p.lead { font-size: 19px; }
+  h2 { margin-top: 40px; font-size: 22.5px; }
+  .pullquote { font-size: 19.5px; padding-left: 16px; }
   .figures { grid-template-columns: minmax(0, 1fr); }
+  .figures .sand img { max-height: 210px; }
   .photos { gap: 6px; }
-  .photos img { height: 190px; }
-  .aside, .aside.wide { float: none; display: block; width: 100%; max-height: 300px; object-fit: cover; object-position: 50% 20%; margin: 0 0 18px; }
+  /* Give Adalaj stepwell photos real size on phones: 1 hero on top + 2 below */
+  .photos.trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photos.trio img:first-child { grid-column: 1 / -1; aspect-ratio: 6 / 5; }
+  .photos.trio img:not(:first-child) { aspect-ratio: 3 / 4; }
 }
   </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="t-steps" viewBox="0 0 40 40"><rect width="40" height="40" fill="#dcebf5"/><path d="M0 0h10v10h10v10h10v10h10v10H0z" fill="#1b75b0"/></symbol><symbol id="t-quarter" viewBox="0 0 40 40"><rect width="40" height="40" fill="#fbe4d3"/><path d="M0 40V0a40 40 0 0 1 40 40z" fill="#e07b39"/></symbol><symbol id="t-sun" viewBox="0 0 40 40"><rect width="40" height="40" fill="#fbf0cd"/><circle cx="20" cy="20" r="13" fill="#f3c75f"/></symbol><symbol id="t-leaf" viewBox="0 0 40 40"><rect width="40" height="40" fill="#d8ece7"/><path d="M0 40V20A20 20 0 0 1 20 0h20v20a20 20 0 0 1-20 20z" fill="#2f8f7f"/></symbol><symbol id="t-halves" viewBox="0 0 40 40"><rect width="40" height="40" fill="#fbf0cd"/><path d="M0 0a20 20 0 0 0 40 0zM0 40a20 20 0 0 1 40 0z" fill="#e07b39"/></symbol><symbol id="t-tri" viewBox="0 0 40 40"><rect width="40" height="40" fill="#dcebf5"/><path d="M0 0h40L0 40z" fill="#1b75b0"/></symbol><symbol id="t-arch" viewBox="0 0 40 40"><rect width="40" height="40" fill="#fbe4d3"/><path d="M6 40V20a14 14 0 0 1 28 0v20z" fill="#e07b39"/><path d="M13 40V22a7 7 0 0 1 14 0v18z" fill="#fbe4d3"/></symbol></svg>
-<nav class="top"><a href="../../index.html">Sk Asif Iqbal</a><a href="../index.html">All posts</a></nav>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="tile-r"><rect width="40" height="40" rx="5"/></clipPath>
+  </defs>
+  <symbol id="t-steps" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#dcebf5"/><path d="M0 0h10v10h10v10h10v10h10v10H0z" fill="#1b75b0"/></g></symbol>
+  <symbol id="t-quarter" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#fbe4d3"/><path d="M0 40V0a40 40 0 0 1 40 40z" fill="#e07b39"/></g></symbol>
+  <symbol id="t-sun" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#fbf0cd"/><circle cx="20" cy="20" r="13" fill="#f3c75f"/></g></symbol>
+  <symbol id="t-leaf" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#d8ece7"/><path d="M0 40V20A20 20 0 0 1 20 0h20v20a20 20 0 0 1-20 20z" fill="#2f8f7f"/></g></symbol>
+  <symbol id="t-halves" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#fbf0cd"/><path d="M0 0a20 20 0 0 0 40 0zM0 40a20 20 0 0 1 40 0z" fill="#e07b39"/></g></symbol>
+  <symbol id="t-tri" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#dcebf5"/><path d="M0 0h40L0 40z" fill="#1b75b0"/></g></symbol>
+  <symbol id="t-arch" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#fbe4d3"/><path d="M6 40V20a14 14 0 0 1 28 0v20z" fill="#e07b39"/><path d="M13 40V22a7 7 0 0 1 14 0v18z" fill="#fbe4d3"/></g></symbol>
+</svg>
+
+<header class="masthead-band">
+  <nav class="top" id="top">
+    <a class="brand" href="../../index.html">Sk Asif Iqbal</a>
+    <a href="../index.html">&larr; All posts</a>
+  </nav>
+
+  <div class="hero">
+    <!-- Desktop: sculptural 5-4-3-2-1 hand-laid tile staircase (auto-randomized per post by JS; static fallback inside) -->
+    <svg class="hero-tiles" viewBox="0 0 216 216" data-tiles="staircase" aria-hidden="true">
+      <use href="#t-quarter" x="0"   y="0"   width="40" height="40" transform="rotate(90 20 20)"/>
+      <use href="#t-leaf"    x="44"  y="0"   width="40" height="40"/>
+      <use href="#t-sun"     x="88"  y="0"   width="40" height="40"/>
+      <use href="#t-arch"    x="132" y="0"   width="40" height="40"/>
+      <use href="#t-tri"     x="176" y="0"   width="40" height="40"/>
+      <use href="#t-steps"   x="44"  y="44"  width="40" height="40" transform="rotate(270 64 64)"/>
+      <use href="#t-quarter" x="88"  y="44"  width="40" height="40" transform="rotate(180 108 64)"/>
+      <use href="#t-leaf"    x="132" y="44"  width="40" height="40"/>
+      <use href="#t-halves"  x="176" y="44"  width="40" height="40" transform="rotate(90 196 64)"/>
+      <use href="#t-sun"     x="88"  y="88"  width="40" height="40"/>
+      <use href="#t-arch"    x="132" y="88"  width="40" height="40"/>
+      <use href="#t-steps"   x="176" y="88"  width="40" height="40" transform="rotate(270 196 108)"/>
+      <use href="#t-tri"     x="132" y="132" width="40" height="40" transform="rotate(90 152 152)"/>
+      <use href="#t-sun"     x="176" y="132" width="40" height="40"/>
+      <use href="#t-leaf"    x="176" y="176" width="40" height="40"/>
+    </svg>
+    <!-- Mobile: clean single-row strip of spaced ceramic tiles -->
+    <svg class="hero-strip" viewBox="0 0 436 40" data-tiles="strip" aria-hidden="true">
+      <use href="#t-steps"   x="0"   y="0" width="40" height="40"/>
+      <use href="#t-sun"     x="44"  y="0" width="40" height="40"/>
+      <use href="#t-quarter" x="88"  y="0" width="40" height="40"/>
+      <use href="#t-leaf"    x="132" y="0" width="40" height="40"/>
+      <use href="#t-arch"    x="176" y="0" width="40" height="40"/>
+      <use href="#t-tri"     x="220" y="0" width="40" height="40"/>
+      <use href="#t-halves"  x="264" y="0" width="40" height="40"/>
+      <use href="#t-steps"   x="308" y="0" width="40" height="40"/>
+      <use href="#t-sun"     x="352" y="0" width="40" height="40"/>
+      <use href="#t-leaf"    x="396" y="0" width="40" height="40"/>
+    </svg>
+    <h1>My CODS 2026 experience</h1>
+    <p class="subtitle">A talk, a beautiful campus, and a lot of good conversations</p>
+    <div class="byline">
+      <img src="../../images/profile.jpg" alt="Sk Asif Iqbal">
+      <span><b>Sk Asif Iqbal</b>13&ndash;16 December 2026 &middot; DA-IICT, Gandhinagar<span id="view-count" class="views" hidden></span></span>
+    </div>
+  </div>
+  <div class="hero-rule" aria-hidden="true"></div>
+</header>
 
 <!-- The post starts here. Edit the words between the tags. -->
 <article>
 
-<header class="hero">
-<svg class="tiles" preserveAspectRatio="xMidYMin slice" viewBox="0 0 480 200" aria-hidden="true"><use href="#t-steps" x="0" y="0" width="40" height="40"/><use href="#t-sun" x="40" y="0" width="40" height="40"/><use href="#t-quarter" x="80" y="0" width="40" height="40"/><use href="#t-leaf" x="120" y="0" width="40" height="40"/><use href="#t-arch" x="160" y="0" width="40" height="40"/><use href="#t-tri" x="200" y="0" width="40" height="40"/><use href="#t-halves" x="240" y="0" width="40" height="40"/><use href="#t-steps" x="280" y="0" width="40" height="40"/><use href="#t-leaf" x="320" y="0" width="40" height="40"/><use href="#t-sun" x="360" y="0" width="40" height="40"/><use href="#t-quarter" x="400" y="0" width="80" height="80" transform="rotate(180 440 40)"/><use href="#t-halves" x="360" y="40" width="40" height="40" transform="rotate(90 380 60)"/><use href="#t-steps" x="400" y="80" width="40" height="40" transform="rotate(270 420 100)"/><use href="#t-sun" x="440" y="80" width="40" height="40"/><use href="#t-tri" x="440" y="120" width="40" height="40" transform="rotate(90 460 140)"/><use href="#t-leaf" x="440" y="160" width="40" height="40"/></svg>
-<h1>My CODS 2026 experience: a&nbsp;talk, a beautiful campus and a lot of good conversations</h1>
-<div class="byline"><img src="../../images/profile.jpg" alt=""><span><b>Sk Asif Iqbal</b>13 to 16 December 2026, Gandhinagar</span></div>
-</header>
+<p class="lead">This December I attended CODS 2026 at DA-IICT in Gandhinagar. I went to present a paper, and came back with much more than a finished talk. This is a short account of my time there.</p>
 
-<p>This December I attended CODS 2026 at DA-IICT in Gandhinagar. I went to present a paper, and came back with much more than a finished talk. This is a short account of my time there.</p>
-
-<div class="photos">
-  <img src="backdrop.jpg" alt="Me in front of the CODS 2026 backdrop">
-  <img src="banner.jpg" alt="The CODS 2026 banner at the venue">
-</div>
+<figure class="media">
+  <div class="photos pair-venue">
+    <img src="backdrop.jpg" alt="Me in front of the CODS 2026 backdrop" data-caption="At the CODS 2026 backdrop on the DAU (DA-IICT) campus">
+    <img src="banner.jpg" alt="The CODS 2026 banner at the venue" data-caption="The CODS 2026 venue banner">
+  </div>
+  <figcaption>Outside the CODS 2026 venue at DAU (DA-IICT), Gandhinagar.</figcaption>
+</figure>
 
 <h2><svg aria-hidden="true"><use href="#t-quarter"/></svg>Presenting our work</h2>
-<img class="aside" src="talk.jpg" alt="Me giving the talk at the CODS podium">
-<p>I presented our paper, "An Evaluation of LLM-Modulo Framework on Multi-Agent Planning", joint work with Dr. Mir Md Sajid Sarwar and Dr. Rajarshi Ray.</p>
+
+<figure class="aside-figure">
+  <img src="talk.jpg" alt="Me giving the talk at the CODS podium" data-caption="Five-minute oral presentation at the CODS 2026 podium">
+  <figcaption>At the CODS podium.</figcaption>
+</figure>
+<p>I presented our paper, <em>&ldquo;An Evaluation of LLM-Modulo Framework on Multi-Agent Planning&rdquo;</em>, joint work with Dr. Mir Md Sajid Sarwar and Dr. Rajarshi Ray.</p>
 <p>The oral presentation was five minutes long. That is very little time to explain planning, multi-agent coordination and our results to a room with many different backgrounds. Preparing for it made me decide what the paper is really about: one question, one picture and one message.</p>
 <p>I also had a poster, which is a very different way to present. A talk goes in one direction. At a poster, the other person can stop you, ask why, and take the conversation somewhere you had not planned.</p>
 
@@ -122,55 +549,242 @@ h2 { clear: both; }
 <p>In our setup, called LLM-Modulo, the LLM writes a full plan and a checker goes through it step by step. If something is wrong, the first error goes back to the LLM, which gets up to three more tries. We tested this on 197 multi-agent planning tasks and compared it with a classical planner in two settings, optimal and fast.</p>
 
 <div class="figures">
-  <figure class="wide blue"><figcaption><b>The loop</b> The LLM writes a plan, and the checker sends the first error back.</figcaption><img src="loop.png" alt="The LLM writes a plan and the checker sends back the first error"></figure>
-  <figure class="peach"><figcaption><b>A hand-off</b> B has to wait until A has brought the box.</figcaption><img src="handoff.png" alt="Agent A brings the box, then agent B lifts it"></figure>
-  <figure class="sand"><figcaption><b>The result</b> LLM-Modulo lands between the two classical planners.</figcaption><img src="tradeoff.png" alt="Tasks solved against plan length: LLM-Modulo lies between the optimal and the fast planner"></figure>
+  <figure class="span-all blue">
+    <figcaption><span class="eyebrow">01 &middot; The loop</span><b>Iterative plan verification</b>The LLM writes a plan, and the checker sends the first error back.</figcaption>
+    <img src="loop.png" alt="The LLM writes a plan and the checker sends back the first error" data-caption="The LLM-Modulo loop: the LLM writes a plan, and the checker feeds the first error back">
+  </figure>
+  <figure class="peach">
+    <figcaption><span class="eyebrow">02 &middot; A hand-off</span><b>Waiting between agents</b>B has to wait until A has brought the box.</figcaption>
+    <img src="handoff.png" alt="Agent A brings the box, then agent B lifts it" data-caption="A multi-agent hand-off: agent B depends on the state created by agent A">
+  </figure>
+  <figure class="sand">
+    <figcaption><span class="eyebrow">03 &middot; The result</span><b>Accuracy vs. plan length</b>LLM-Modulo lands between the two classical planners.</figcaption>
+    <img src="tradeoff.png" alt="Tasks solved against plan length: LLM-Modulo lies between the optimal and the fast planner" data-caption="Tasks solved against relative plan length across 197 multi-agent planning tasks">
+  </figure>
 </div>
 
 <p>The LLM solved <strong>73%</strong> of the tasks, against 41% for the optimal planner and 92% for the fast one. Its plans were 29% longer than the shortest possible, against 66% for the fast planner, though it was the slowest of the three. The checker matters: with a single try and no feedback, the same LLM solved only <strong>49%</strong>.</p>
 <p>Hand-offs are the weak point. In a family of tasks needing about 8 hand-offs per plan, it solved 78%. In one needing about 82, it solved 27%.</p>
 
+<div class="tile-break" aria-hidden="true">
+  <svg viewBox="0 0 132 40" data-tiles="trio">
+    <use href="#t-tri" x="0" y="0" width="40" height="40"/>
+    <use href="#t-sun" x="46" y="0" width="40" height="40"/>
+    <use href="#t-quarter" x="92" y="0" width="40" height="40" transform="rotate(90 112 20)"/>
+  </svg>
+</div>
+
 <h2><svg aria-hidden="true"><use href="#t-sun"/></svg>Insightful talks and tutorials</h2>
 <p>CODS brought in experts from very different areas, and their talks were a highlight of the conference. Three that stood out:</p>
 <p><strong>Ganesh Ramakrishnan</strong> (IIT Bombay) gave a keynote on BharatGen, which builds language models for 22 Indian languages. It was inspiring to hear how much a team can achieve with limited resources, and how small and big models can learn from each other.</p>
-<img class="aside wide" src="keynote.jpg" alt="Manohar Swaminathan giving the keynote From Papers to Impact">
+<figure class="aside-figure wide-aside">
+  <img src="keynote.jpg" alt="Manohar Swaminathan giving the keynote From Papers to Impact" data-caption="Manohar Swaminathan delivering the keynote “From Papers to Impact”">
+  <figcaption>Manohar Swaminathan, <em>&ldquo;From Papers to Impact.&rdquo;</em></figcaption>
+</figure>
 <p><strong>Manohar Swaminathan</strong> (Microsoft Research India) spoke about moving from papers to impact. It was a bold and timely keynote, and a good reminder to ask why a piece of research matters.</p>
 <p><strong>Pralhad Deshpande</strong> (Emergence AI) presented a tutorial on teams of LLM agents, from simulated worlds to agents that build software together. It is close to my own work, and a wonderful look at where the field is going.</p>
 
 <h2><svg aria-hidden="true"><use href="#t-halves"/></svg>The people</h2>
-<p>The part I enjoyed most was talking to people about research, both theirs and mine. Reading papers tells you what someone did. Talking to them tells you why they chose the problem and what they want to try next. It was also useful to explain my own work to people outside planning, because you find out quickly which parts you can explain clearly.</p>
+<p>The part I enjoyed most was talking to people about research, both theirs and mine.</p>
+<blockquote class="pullquote">Reading papers tells you what someone did. Talking to them tells you why they chose the problem and what they want to try next.</blockquote>
+<p>It was also useful to explain my own work to people outside planning, because you find out quickly which parts you can explain clearly.</p>
 <p>CODS also brings academia and industry together. I got to interact with people from companies such as Google, Amazon, Adobe and Dolby, and we talked about the opportunities there. As a PhD student, it is easy to see only the academic side of research, so I was glad to learn more about the other side directly from the people who work there.</p>
+
+<div class="tile-break" aria-hidden="true">
+  <svg viewBox="0 0 132 40" data-tiles="trio">
+    <use href="#t-leaf" x="0" y="0" width="40" height="40"/>
+    <use href="#t-arch" x="46" y="0" width="40" height="40"/>
+    <use href="#t-steps" x="92" y="0" width="40" height="40"/>
+  </svg>
+</div>
 
 <h2><svg aria-hidden="true"><use href="#t-leaf"/></svg>Gandhinagar and the campus</h2>
 <p>Gandhinagar is the capital of Gujarat, and a planned city: numbered sectors, wide roads and a lot of trees. I liked it. The DA-IICT campus, now Dhirubhai Ambani University, is beautiful and green, with peacocks walking around, and I enjoyed simply being there between sessions. The accommodation was good too, which makes conference days much easier.</p>
 
-<div class="photos">
-  <img src="peacock-lawn.jpg" alt="A peacock walking on the campus lawn">
-  <img src="peacock-pond.jpg" alt="A peacock at the lily pond, with CODS signs behind it">
-</div>
+<figure class="media">
+  <div class="photos pair-campus">
+    <img src="peacock-lawn.jpg" alt="A peacock walking on the sunlit campus lawn" data-caption="A peacock strolling across the green lawns at DAU">
+    <img src="peacock-pond.jpg" alt="A peacock drinking at the campus lily pond" data-caption="A peacock pausing by the lily pond on campus">
+  </div>
+  <figcaption>Campus regulars between sessions: on the lawns and by the lily pond at DAU.</figcaption>
+</figure>
 
 <h2><svg aria-hidden="true"><use href="#t-steps"/></svg>A banquet and a stepwell</h2>
 <p>The banquet dinner was at the Radisson in GIFT City. After the sessions, it was good to sit down with people over food, without slides or posters.</p>
-<div class="photos">
-  <img src="banquet.jpg" alt="The banquet hall with chandeliers">
-  <img src="gift-city.jpg" alt="GIFT City Club lit up at night">
-</div>
+
+<figure class="media">
+  <div class="photos pair-dinner">
+    <img src="banquet.jpg" alt="The banquet hall with chandeliers" data-caption="The CODS 2026 banquet dinner hall">
+    <img src="gift-city.jpg" alt="GIFT City Club lit up at night" data-caption="GIFT City Club (Radisson) lit up at night">
+  </div>
+  <figcaption>The conference banquet at the Radisson, GIFT City Club.</figcaption>
+</figure>
 
 <p>There was also an excursion to the Adalaj stepwell, just outside the city. It was built at the end of the 15th century and goes five storeys down into the ground, with carved sandstone pillars and walls at every level. From outside you see very little of it. Then you walk down the steps, and the carvings keep going, all the way to the water.</p>
 
-<div class="photos trio">
-  <img src="adalaj-entrance.jpg" alt="Carved pillars and storeys at the entrance of the Adalaj stepwell">
-  <img src="adalaj-me.jpg" alt="Me on the steps of the Adalaj stepwell">
-  <img src="adalaj-shaft.jpg" alt="Looking up through the storeys of the stepwell">
-</div>
+<figure class="media">
+  <div class="photos trio">
+    <img src="adalaj-entrance.jpg" alt="Carved pillars and storeys at the entrance of the Adalaj stepwell" data-caption="Carved sandstone pillars and pavilions at the entrance of Adalaj Stepwell">
+    <img src="adalaj-me.jpg" alt="Me on the steps of the Adalaj stepwell" data-caption="Standing on the steps descending into Adalaj Stepwell">
+    <img src="adalaj-shaft.jpg" alt="Looking up through the storeys of the stepwell" data-caption="Looking up through five carved storeys of the octagonal well shaft">
+  </div>
+  <figcaption>Adalaj Stepwell (c. 1498): five storeys of carved sandstone descending toward the water.</figcaption>
+</figure>
 
 <h2><svg aria-hidden="true"><use href="#t-arch"/></svg>Thank you</h2>
 <p>I am grateful to the CODS 2026 committee for organizing the conference, and for the travel grant that supported my visit. Thank you also to my co-authors, and to everyone who came to the talk, stopped by the poster or shared a conversation.</p>
 <p>If we met at CODS, or if you work on planning, language models or multi-agent systems, I would be happy to stay in touch.</p>
 
-<p class="end">Code for our paper: <a href="https://github.com/skasifiqbal-cs/llm-modulo-map">llm-modulo-map on GitHub</a>.</p>
+<div class="end-mark" aria-hidden="true">
+  <svg viewBox="0 0 132 40" data-tiles="trio">
+    <use href="#t-steps" x="0" y="0" width="40" height="40"/>
+    <use href="#t-arch" x="46" y="0" width="40" height="40"/>
+    <use href="#t-leaf" x="92" y="0" width="40" height="40"/>
+  </svg>
+</div>
+
+<footer class="end">
+  <p>Code for our paper: <a href="https://github.com/skasifiqbal-cs/llm-modulo-map" target="_blank" rel="noopener" data-umami-event="cods-2026-github-code">llm-modulo-map on GitHub</a>.</p>
+  <div class="end-links">
+    <nav aria-label="Contact">
+      <a href="mailto:skasifiqbbal31@gmail.com">Email</a><span class="sep">&middot;</span>
+      <a href="https://github.com/skasifiqbal-cs" target="_blank" rel="noopener">GitHub</a><span class="sep">&middot;</span>
+      <a href="https://www.linkedin.com/in/sk-asif-i-10a913118/" target="_blank" rel="noopener">LinkedIn</a><span class="sep">&middot;</span>
+      <a href="https://x.com/SkAsifIqbal19" target="_blank" rel="noopener">X</a>
+    </nav>
+    <a href="../index.html">&larr; All posts</a>
+  </div>
+</footer>
 
 </article>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <div class="lb-inner">
+    <img src="" alt="">
+    <div class="lb-cap"></div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  // Deterministic per-post geometric tile randomizer (each new blog title gets a fresh,
+  // color-balanced mosaic automatically; set <body data-tile-seed="random"> to shuffle every visit).
+  var TILES = [
+    { id: "#t-steps",   bg: "blue",  rot: [0, 90, 180, 270] },
+    { id: "#t-tri",     bg: "blue",  rot: [0, 90, 180, 270] },
+    { id: "#t-quarter", bg: "peach", rot: [0, 90, 180, 270] },
+    { id: "#t-arch",    bg: "peach", rot: [0] },
+    { id: "#t-sun",     bg: "sand",  rot: [0] },
+    { id: "#t-halves",  bg: "sand",  rot: [0, 90] },
+    { id: "#t-leaf",    bg: "sage",  rot: [0, 90, 180, 270] }
+  ];
+  var seedAttr = document.body.dataset.tileSeed;
+  var seedStr = seedAttr === "random" ? String(Math.random()) : (seedAttr || document.title || location.pathname);
+  var h = 2166136261;
+  for (var i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+  function rand() {
+    h = (h + 0x6D2B79F5) | 0;
+    var t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function pickTile(avoidBgs, avoidIds) {
+    var pool = TILES.filter(function (t) {
+      return avoidBgs.indexOf(t.bg) === -1 && avoidIds.indexOf(t.id) === -1;
+    });
+    if (!pool.length) pool = TILES.filter(function (t) { return avoidBgs.indexOf(t.bg) === -1; });
+    var tile = pool[Math.floor(rand() * pool.length)];
+    var deg = tile.rot[Math.floor(rand() * tile.rot.length)];
+    return { id: tile.id, bg: tile.bg, deg: deg };
+  }
+  function addUse(svg, tile, x, y) {
+    var u = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    u.setAttribute("href", tile.id);
+    u.setAttribute("x", x);
+    u.setAttribute("y", y);
+    u.setAttribute("width", "40");
+    u.setAttribute("height", "40");
+    if (tile.deg) u.setAttribute("transform", "rotate(" + tile.deg + " " + (x + 20) + " " + (y + 20) + ")");
+    svg.appendChild(u);
+  }
+  document.querySelectorAll("svg[data-tiles]").forEach(function (svg) {
+    var kind = svg.dataset.tiles;
+    svg.innerHTML = "";
+    if (kind === "staircase") {
+      var grid = {};
+      for (var r = 0; r < 5; r++) {
+        for (var c = r; c < 5; c++) {
+          var left = grid[r + "," + (c - 1)];
+          var up = grid[(r - 1) + "," + c];
+          var t = pickTile(
+            [left && left.bg, up && up.bg].filter(Boolean),
+            [left && left.id, up && up.id].filter(Boolean)
+          );
+          grid[r + "," + c] = t;
+          addUse(svg, t, c * 44, r * 44);
+        }
+      }
+    } else if (kind === "strip") {
+      var prev = null;
+      for (var k = 0; k < 10; k++) {
+        var st = pickTile(prev ? [prev.bg] : [], prev ? [prev.id] : []);
+        prev = st;
+        addUse(svg, st, k * 44, 0);
+      }
+    } else if (kind === "trio") {
+      var usedBgs = [];
+      for (var j = 0; j < 3; j++) {
+        var tt = pickTile(usedBgs, []);
+        usedBgs.push(tt.bg);
+        addUse(svg, tt, j * 46, 0);
+      }
+    }
+  });
+
+  var bar = document.getElementById("progress");
+  function updateProgress() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  var dlg = document.getElementById("lightbox");
+  var lbImg = dlg.querySelector("img");
+  var lbCap = dlg.querySelector(".lb-cap");
+  document.querySelectorAll(".photos img, .aside-figure img, .figures img").forEach(function (img) {
+    img.addEventListener("click", function () {
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = img.dataset.caption || img.alt || "";
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector(".lb-close").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+  // Subtle view counter backed by your Cloudflare Worker.
+  // Paste your deployed Worker URL below (e.g. "https://blog-views.<subdomain>.workers.dev").
+  var VIEWS_API = "https://blog-views.skasifiqbal2022.workers.dev";
+  if (VIEWS_API && location.protocol === "https:") {
+    var path = location.pathname.replace(/\/index\.html$/, "/") || "/";
+    var key = "viewed:" + path;
+    var seen = false;
+    try { seen = !!sessionStorage.getItem(key); } catch (e) {}
+    fetch(VIEWS_API + "?path=" + encodeURIComponent(path), { method: seen ? "GET" : "POST" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.views !== "number") return;
+        try { if (!seen) sessionStorage.setItem(key, "1"); } catch (e) {}
+        var el = document.getElementById("view-count");
+        el.textContent = " \u00b7 " + d.views.toLocaleString() + (d.views === 1 ? " view" : " views");
+        el.hidden = false;
+      })
+      .catch(function () {});
+  }
+})();
+</script>
 
 </body>
 </html>
