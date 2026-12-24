@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YN6YYFP0HD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YN6YYFP0HD');
+</script>
+<!-- Umami Analytics -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="d61d5a7e-603d-4300-9b8b-d816202fc22b"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual design paradigms to explore later - Sk Asif Iqbal</title>
+  <meta name="description" content="A short field guide of visual and editorial design paradigms, references, and search terms to explore later.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Visual design paradigms to explore later">
+  <meta property="og:description" content="A short field guide of visual and editorial design paradigms, references, and search terms to explore later.">
+  <meta property="og:url" content="https://skasifiqbal-cs.github.io/blog/visual-design-paradigms/">
+  <link rel="icon" type="image/png" href="../../images/favicon.png">
+  <style>
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400 700; font-display: swap; src: url(../fonts/HankenGrotesk.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 400 700; font-display: swap; src: url(../fonts/SourceSerif4.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/SourceSerif4-italic.woff2) format("woff2"); }
+
+:root {
+  --bg: #faf8f4;
+  --ink: #1c1b19;
+  --ink-soft: #3a3834;
+  --grey: #6d6a63;
+  --line: #e4dfd5;
+  --link: #0e5a85;
+  --link-hover: #083d5c;
+  --accent: #c96228;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 19px/1.65 var(--serif);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+a:hover { color: var(--link-hover); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+img, svg { max-width: 100%; }
+
+/* Subtle top reading progress line */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* Wider 860px folio header on pure warm paper + terracotta-weighted divider */
+.masthead-band {
+  margin-bottom: 34px;
+}
+.top, .hero, .hero-rule {
+  width: min(860px, 100% - 40px);
+  margin-inline: auto;
+}
+.hero-rule {
+  position: relative;
+  height: 1px;
+  background: var(--line);
+}
+.hero-rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 64px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+/* Essay body stays strictly inside one calm 720px column */
+article {
+  width: min(720px, 100% - 40px);
+  margin-inline: auto;
+  padding-bottom: 72px;
+}
+
+/* Masthead */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0 16px;
+  border-bottom: 1px solid var(--line);
+  font: 500 14.5px/1.4 var(--sans);
+}
+.top a { color: var(--grey); text-decoration: none; }
+.top a:hover { color: var(--ink); }
+.top .brand { font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+
+/* Typography */
+h1, h2, h3 { font-family: var(--sans); }
+h1 {
+  margin: 0 0 14px;
+  font-size: clamp(34px, 5vw, 47px);
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.subtitle {
+  margin: 0 0 26px;
+  max-width: 520px;
+  font: italic 23px/1.4 var(--serif);
+  color: var(--ink-soft);
+}
+h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  clear: both;
+  margin: 48px 0 14px;
+  font-size: 23.5px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+}
+h2 svg {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgba(28, 27, 25, 0.06);
+}
+p { margin: 0 0 16px; }
+p.lead {
+  font-size: 20.5px;
+  line-height: 1.58;
+  color: var(--ink-soft);
+  margin-bottom: 26px;
+}
+code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  color: var(--ink-soft);
+  background: rgba(28, 27, 25, 0.055);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* Hero: open scattered mosaic for exploratory notes (distinct from formal staircase essays) */
+.hero {
+  position: relative;
+  padding: 36px 0 34px;
+}
+.hero-tiles {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  width: 244px;
+  height: auto;
+}
+.hero-strip { display: none; }
+.hero > :not(svg) { position: relative; }
+.hero h1 { max-width: 520px; }
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 14.5px/1.4 var(--sans);
+  color: var(--grey);
+}
+.byline img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--line);
+}
+.byline b { display: block; font-weight: 600; color: var(--ink); }
+.byline .views { font-variant-numeric: tabular-nums; }
+
+/* Visual reference specimen floated cleanly beside each paradigm */
+.specimen {
+  float: right;
+  width: 236px;
+  margin: 4px 0 14px 26px;
+}
+.specimen svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(28, 27, 25, 0.06), 0 0 0 1px rgba(28, 27, 25, 0.09);
+}
+.specimen figcaption {
+  margin-top: 7px;
+  font: 12.5px/1.4 var(--sans);
+  color: var(--grey);
+}
+
+/* Quiet lookup note beneath each paradigm */
+.lookup {
+  margin: -4px 0 18px;
+  padding-left: 13px;
+  border-left: 2px solid var(--line);
+  font: 14.5px/1.55 var(--sans);
+  color: var(--grey);
+}
+.lookup strong {
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-right: 4px;
+}
+
+/* Quiet tile dividers */
+.tile-break {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  clear: both;
+  margin: 42px 0 -6px;
+}
+.tile-break::before,
+.tile-break::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.tile-break svg {
+  flex: none;
+  height: 20px;
+  width: auto;
+}
+
+/* Short vocabulary list at the end */
+.terms {
+  margin: 12px 0 20px;
+  padding-left: 20px;
+}
+.terms li { margin-bottom: 10px; }
+.terms strong { font-family: var(--sans); font-size: 17.5px; }
+h3 {
+  margin: 26px 0 8px;
+  font-size: 16.5px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* Minimal editorial endnote */
+.end-mark {
+  display: flex;
+  justify-content: center;
+  clear: both;
+  margin: 38px 0 24px;
+}
+.end-mark svg { height: 20px; width: auto; }
+
+.end {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font: 15px/1.6 var(--sans);
+  color: var(--grey);
+}
+.end p { margin: 0 0 12px; }
+.end-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px 24px;
+  font-size: 14.5px;
+}
+.end-links nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.end-links a { color: var(--grey); text-decoration: none; }
+.end-links a:hover { color: var(--ink); text-decoration: underline; }
+.end-links .sep { color: var(--line); user-select: none; }
+
+@media (max-width: 760px) {
+  .masthead-band { margin-bottom: 26px; }
+  .hero { padding: 24px 0 28px; }
+  .hero-tiles { display: none; }
+  .hero-strip {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+  }
+  .hero h1, .subtitle { max-width: none; }
+  .subtitle { font-size: 20px; margin-bottom: 22px; }
+  .specimen {
+    float: none;
+    width: min(320px, 100%);
+    margin: 14px 0 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 18px; line-height: 1.62; }
+  p.lead { font-size: 19px; }
+  h2 { margin-top: 40px; font-size: 22px; }
+}
+  </style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="tile-r"><rect width="40" height="40" rx="5"/></clipPath>
+    <pattern id="riso-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#c96228" opacity="0.22"/>
+    </pattern>
+  </defs>
+  <symbol id="t-steps" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#dcebf5"/><path d="M0 0h10v10h10v10h10v10h10v10H0z" fill="#1b75b0"/></g></symbol>
+  <symbol id="t-quarter" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#fbe4d3"/><path d="M0 40V0a40 40 0 0 1 40 40z" fill="#e07b39"/></g></symbol>
+  <symbol id="t-sun" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#fbf0cd"/><circle cx="20" cy="20" r="13" fill="#f3c75f"/></g></symbol>
+  <symbol id="t-leaf" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#d8ece7"/><path d="M0 40V20A20 20 0 0 1 20 0h20v20a20 20 0 0 1-20 20z" fill="#2f8f7f"/></g></symbol>
+  <symbol id="t-halves" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#fbf0cd"/><path d="M0 0a20 20 0 0 0 40 0zM0 40a20 20 0 0 1 40 0z" fill="#e07b39"/></g></symbol>
+  <symbol id="t-tri" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#dcebf5"/><path d="M0 0h40L0 40z" fill="#1b75b0"/></g></symbol>
+  <symbol id="t-arch" viewBox="0 0 40 40"><g clip-path="url(#tile-r)"><rect width="40" height="40" fill="#fbe4d3"/><path d="M6 40V20a14 14 0 0 1 28 0v20z" fill="#e07b39"/><path d="M13 40V22a7 7 0 0 1 14 0v18z" fill="#fbe4d3"/></g></symbol>
+</svg>
+
+<header class="masthead-band">
+  <nav class="top" id="top">
+    <a class="brand" href="../../index.html">Sk Asif Iqbal</a>
+    <a href="../index.html">&larr; All posts</a>
+  </nav>
+
+  <div class="hero">
+    <!-- Exploratory notes use an open, scattered tile mosaic with breathing pockets -->
+    <svg class="hero-tiles" viewBox="0 0 216 216" data-tiles="scattered" aria-hidden="true">
+      <use href="#t-leaf"    x="44"  y="0"   width="40" height="40"/>
+      <use href="#t-sun"     x="88"  y="0"   width="40" height="40"/>
+      <use href="#t-tri"     x="176" y="0"   width="40" height="40"/>
+      <use href="#t-quarter" x="0"   y="44"  width="40" height="40" transform="rotate(90 20 64)"/>
+      <use href="#t-steps"   x="88"  y="44"  width="40" height="40" transform="rotate(270 108 64)"/>
+      <use href="#t-arch"    x="132" y="44"  width="40" height="40"/>
+      <use href="#t-halves"  x="176" y="44"  width="40" height="40" transform="rotate(90 196 64)"/>
+      <use href="#t-leaf"    x="132" y="88"  width="40" height="40"/>
+      <use href="#t-sun"     x="176" y="88"  width="40" height="40"/>
+      <use href="#t-quarter" x="44"  y="132" width="40" height="40"/>
+      <use href="#t-tri"     x="132" y="132" width="40" height="40" transform="rotate(90 152 152)"/>
+      <use href="#t-steps"   x="176" y="132" width="40" height="40" transform="rotate(270 196 152)"/>
+      <use href="#t-arch"    x="88"  y="176" width="40" height="40"/>
+      <use href="#t-leaf"    x="176" y="176" width="40" height="40"/>
+    </svg>
+    <svg class="hero-strip" viewBox="0 0 436 40" data-tiles="strip" aria-hidden="true">
+      <use href="#t-steps"   x="0"   y="0" width="40" height="40"/>
+      <use href="#t-sun"     x="44"  y="0" width="40" height="40"/>
+      <use href="#t-quarter" x="88"  y="0" width="40" height="40"/>
+      <use href="#t-leaf"    x="132" y="0" width="40" height="40"/>
+      <use href="#t-arch"    x="176" y="0" width="40" height="40"/>
+      <use href="#t-tri"     x="220" y="0" width="40" height="40"/>
+      <use href="#t-halves"  x="264" y="0" width="40" height="40"/>
+      <use href="#t-steps"   x="308" y="0" width="40" height="40"/>
+      <use href="#t-sun"     x="352" y="0" width="40" height="40"/>
+      <use href="#t-leaf"    x="396" y="0" width="40" height="40"/>
+    </svg>
+    <h1>Visual design paradigms to explore later</h1>
+    <p class="subtitle">A short field guide of movements, names, and search terms worth coming back to</p>
+    <div class="byline">
+      <img src="../../images/profile.jpg" alt="Sk Asif Iqbal">
+      <span><b>Sk Asif Iqbal</b>24 December 2026 &middot; Notes<span id="view-count" class="views" hidden></span></span>
+    </div>
+  </div>
+  <div class="hero-rule" aria-hidden="true"></div>
+</header>
+
+<article>
+
+<p class="lead">While redesigning my <a href="../cods-2026/index.html">CODS 2026 post</a>, I realised how much easier it is to judge a layout once you know the names of the visual traditions behind it. This blog itself borrows from Swiss grids, Bauhaus modular tiles, and warm-paper print; below is a short list of paradigms I want to look up and study later, kept here so it does not disappear into a pile of unread local markdown files.</p>
+
+<h2><svg aria-hidden="true"><use href="#t-steps"/></svg>Swiss / International Typographic Style</h2>
+<figure class="specimen">
+  <svg viewBox="0 0 240 156" role="img" aria-label="Miniature Swiss modernist poster layout with strict grid lines and bold asymmetric sans typography">
+    <rect width="240" height="156" fill="#f7f5f0"/>
+    <!-- Subtle 4-column Swiss grid -->
+    <g stroke="#e3ded4" stroke-width="0.75">
+      <line x1="20" y1="0" x2="20" y2="156"/><line x1="70" y1="0" x2="70" y2="156"/>
+      <line x1="120" y1="0" x2="120" y2="156"/><line x1="170" y1="0" x2="170" y2="156"/>
+      <line x1="220" y1="0" x2="220" y2="156"/><line x1="0" y1="54" x2="240" y2="54"/>
+      <line x1="0" y1="108" x2="240" y2="108"/>
+    </g>
+    <rect x="20" y="18" width="50" height="6" fill="#d93829"/>
+    <text x="20" y="48" font-family="Hanken Grotesk, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.8" fill="#181816">Z&Uuml;RICH</text>
+    <text x="70" y="78" font-family="Hanken Grotesk, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.8" fill="#181816">1958</text>
+    <rect x="170" y="54" width="50" height="54" fill="#181816"/>
+    <circle cx="195" cy="81" r="14" fill="#d93829"/>
+    <g fill="#5b5954" font-family="Hanken Grotesk, Arial, sans-serif" font-size="7.5">
+      <text x="20" y="122">Kunstgewerbemuseum</text>
+      <text x="20" y="133">Grid Systems &amp; Type</text>
+      <text x="120" y="122">Flush left</text>
+      <text x="120" y="133">Asymmetric order</text>
+    </g>
+  </svg>
+  <figcaption>Strict grid, flush-left grotesque type, asymmetric weight.</figcaption>
+</figure>
+<p>The backbone of clean modernist layout: strict mathematical grids, flush-left typography, generous whitespace, and asymmetric balance. Instead of centering everything or boxing elements into cards, hierarchy comes from type size, weight, spacing, and crisp alignment.</p>
+<p class="lookup"><strong>Look up:</strong> Josef M&uuml;ller-Brockmann (<em>Grid Systems in Graphic Design</em>), Massimo Vignelli, Karl Gerstner, Swiss modernist posters.</p>
+
+<h2><svg aria-hidden="true"><use href="#t-quarter"/></svg>Bauhaus &amp; De Stijl (Modular Geometry)</h2>
+<figure class="specimen">
+  <svg viewBox="0 0 240 156" role="img" aria-label="Miniature Bauhaus and De Stijl modular geometric composition">
+    <rect width="240" height="156" fill="#f5f1e6"/>
+    <!-- De Stijl / Bauhaus modular planes -->
+    <rect x="0" y="0" width="94" height="94" fill="#d44527"/>
+    <rect x="94" y="0" width="146" height="52" fill="#f5f1e6"/>
+    <rect x="94" y="52" width="66" height="104" fill="#1b5fa7"/>
+    <rect x="160" y="52" width="80" height="54" fill="#f0c243"/>
+    <path d="M0 156 V94 A62 62 0 0 1 62 156 Z" fill="#1c1b19"/>
+    <circle cx="198" cy="131" r="15" fill="#d44527"/>
+    <!-- Structural black grid rules -->
+    <g stroke="#1c1b19" stroke-width="3.5">
+      <line x1="94" y1="0" x2="94" y2="156"/>
+      <line x1="0" y1="94" x2="94" y2="94"/>
+      <line x1="94" y1="52" x2="240" y2="52"/>
+      <line x1="160" y1="52" x2="160" y2="156"/>
+      <line x1="160" y1="106" x2="240" y2="106"/>
+    </g>
+  </svg>
+  <figcaption>Elementary forms, primary planes, structure as ornament.</figcaption>
+</figure>
+<p>Reduces visual ornament to elementary shapes—circles, quarter-arcs, triangles, squares, steps—arranged in a tight, disciplined palette. Ornament is never glued on as decoration; it acts as architecture, marking sections, pacing transitions, and framing titles.</p>
+<p class="lookup"><strong>Look up:</strong> Herbert Bayer, L&aacute;szl&oacute; Moholy-Nagy, Anni Albers (woven geometric textiles), Piet Mondrian, De Stijl grid posters.</p>
+
+<h2><svg aria-hidden="true"><use href="#t-tri"/></svg>Classical Book Typography &amp; Tufte Style</h2>
+<figure class="specimen">
+  <svg viewBox="0 0 240 156" role="img" aria-label="Miniature Tufte-style book page with main serif column, margin sidenote, and sparkline">
+    <rect width="240" height="156" fill="#fffff8"/>
+    <text x="18" y="26" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="13" fill="#1c1b19">On Margin Sidenotes</text>
+    <line x1="18" y1="33" x2="146" y2="33" stroke="#dedad0" stroke-width="0.9"/>
+    <!-- Main prose column -->
+    <g fill="#42403c">
+      <rect x="18" y="44" width="126" height="3.2" rx="1"/>
+      <rect x="18" y="53" width="120" height="3.2" rx="1"/>
+      <rect x="18" y="62" width="128" height="3.2" rx="1"/>
+      <rect x="18" y="71" width="96" height="3.2" rx="1"/>
+      <rect x="18" y="88" width="124" height="3.2" rx="1"/>
+      <rect x="18" y="97" width="128" height="3.2" rx="1"/>
+      <rect x="18" y="106" width="118" height="3.2" rx="1"/>
+      <rect x="18" y="115" width="84" height="3.2" rx="1"/>
+    </g>
+    <!-- Tiny superscript & margin sidenote + sparkline -->
+    <text x="116" y="70" font-family="Source Serif 4, Georgia, serif" font-size="7" fill="#a83226">1</text>
+    <g fill="#7a776f" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="7.2">
+      <text x="160" y="66">1. Notes sit beside</text>
+      <text x="160" y="76">the prose, never</text>
+      <text x="160" y="86">buried below.</text>
+    </g>
+    <!-- Sparkline -->
+    <polyline points="160,118 172,113 184,116 196,105 208,108 220,97" fill="none" stroke="#1c1b19" stroke-width="1.2"/>
+    <circle cx="220" cy="97" r="2.2" fill="#a83226"/>
+    <text x="160" y="132" font-family="Source Serif 4, Georgia, serif" font-size="6.8" fill="#7a776f">high data-ink ratio</text>
+  </svg>
+  <figcaption>Generous margin sidenotes, serif measure, minimal ink.</figcaption>
+</figure>
+<p>Built around sustained reading: comfortable line lengths (60–72 characters), old-style serifs, marginal sidenotes instead of jumping to footnotes, and a high data-ink ratio where every visual mark earns its place.</p>
+<p class="lookup"><strong>Look up:</strong> Robert Bringhurst (<em>The Elements of Typographic Style</em>), Edward Tufte, Tufte CSS, Matthew Butterick (<em>Practical Typography</em>), Gwern.net.</p>
+
+<div class="tile-break" aria-hidden="true">
+  <svg viewBox="0 0 132 40" data-tiles="trio">
+    <use href="#t-tri" x="0" y="0" width="40" height="40"/>
+    <use href="#t-sun" x="46" y="0" width="40" height="40"/>
+    <use href="#t-quarter" x="92" y="0" width="40" height="40"/>
+  </svg>
+</div>
+
+<h2><svg aria-hidden="true"><use href="#t-sun"/></svg>Contemporary Editorial Web (&ldquo;Warm-Paper Web&rdquo;)</h2>
+<figure class="specimen">
+  <svg viewBox="0 0 240 156" role="img" aria-label="Miniature warm-paper editorial webpage with wide title, italic deck, weighted rule, and narrow essay column">
+    <rect width="240" height="156" fill="#faf8f4"/>
+    <line x1="20" y1="20" x2="220" y2="20" stroke="#e4dfd5" stroke-width="1"/>
+    <text x="20" y="42" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1b19">An Essay Title</text>
+    <text x="20" y="55" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="8.5" fill="#54514b">A quiet italic deck beneath the head</text>
+    <!-- Weighted rule -->
+    <line x1="20" y1="67" x2="220" y2="67" stroke="#e4dfd5" stroke-width="1"/>
+    <rect x="20" y="66" width="28" height="2.4" fill="#c96228"/>
+    <!-- Narrow centered column + pullquote -->
+    <g fill="#5b5852">
+      <rect x="44" y="80" width="152" height="3" rx="1"/>
+      <rect x="44" y="88" width="144" height="3" rx="1"/>
+      <rect x="44" y="132" width="150" height="3" rx="1"/>
+      <rect x="44" y="140" width="110" height="3" rx="1"/>
+    </g>
+    <line x1="44" y1="101" x2="44" y2="122" stroke="#c96228" stroke-width="2"/>
+    <text x="53" y="110" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="8.2" fill="#1c1b19">&ldquo;One calm pull quote breaks</text>
+    <text x="53" y="120" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="8.2" fill="#1c1b19">the rhythm of long prose.&rdquo;</text>
+  </svg>
+  <figcaption>Warm stock, sans/italic-serif pairing, hairline rhythm.</figcaption>
+</figure>
+<p>The modern indie-magazine aesthetic that bridges print journals and the browser: warm off-white paper backgrounds, bold sans display titles paired with italic serif subtitles, quiet captions, and minimal zero-chrome footers. Much of what this blog uses sits right here.</p>
+<p class="lookup"><strong>Look up:</strong> <em>Works in Progress</em> magazine, Stripe Press, Craig Mod, Distill.pub, <em>Aeon</em>, <em>The Pudding</em>.</p>
+
+<h2><svg aria-hidden="true"><use href="#t-halves"/></svg>Risograph &amp; Indie Print</h2>
+<figure class="specimen">
+  <svg viewBox="0 0 240 156" role="img" aria-label="Miniature risograph print specimen showing overlapping coral, teal, and ochre spot inks multiplying into new hues">
+    <rect width="240" height="156" fill="#f7f2e7"/>
+    <rect width="240" height="156" fill="url(#riso-dots)"/>
+    <g style="isolation: isolate">
+      <circle cx="96" cy="74" r="44" fill="#f06c4d" opacity="0.82" style="mix-blend-mode:multiply"/>
+      <rect x="102" y="34" width="84" height="84" rx="4" fill="#2c9a8a" opacity="0.78" style="mix-blend-mode:multiply"/>
+      <polygon points="56,128 122,42 152,128" fill="#f4c542" opacity="0.82" style="mix-blend-mode:multiply"/>
+    </g>
+    <text x="16" y="146" font-family="Hanken Grotesk, Arial, sans-serif" font-size="7.5" font-weight="600" letter-spacing="0.8" fill="#5e574e">3 SPOT INKS &middot; MULTIPLY OVERPRINT</text>
+  </svg>
+  <figcaption>Overprinted spot inks creating rich third colours.</figcaption>
+</figure>
+<p>Inspired by stencil duplicators that print one spot ink at a time. Uses two to four earthy or vivid inks, subtle paper texture, and overprinting (in CSS, <code>mix-blend-mode: multiply</code>) so overlapping shapes blend naturally rather than sitting like flat stickers.</p>
+<p class="lookup"><strong>Look up:</strong> Risograph color charts, overprint graphic design, two-color zine layouts, mid-century Penguin book covers.</p>
+
+<h2><svg aria-hidden="true"><use href="#t-leaf"/></svg>Japanese <em>Ma</em> (&#38291;) &amp; Wabi-Sabi Minimalism</h2>
+<figure class="specimen">
+  <svg viewBox="0 0 240 156" role="img" aria-label="Miniature Japanese Ma minimalist poster with expansive quiet paper space and one off-center ink form">
+    <rect width="240" height="156" fill="#f5f3ee"/>
+    <!-- Expansive negative space; single quiet organic stone/ink mark -->
+    <circle cx="158" cy="76" r="24" fill="#2b2a27" opacity="0.88"/>
+    <circle cx="163" cy="71" r="21" fill="none" stroke="#f5f3ee" stroke-width="0.8" opacity="0.35"/>
+    <text x="24" y="34" font-family="Source Serif 4, Georgia, serif" font-size="14" fill="#5a5852">&#38291;</text>
+    <line x1="24" y1="44" x2="24" y2="124" stroke="#d9d4c9" stroke-width="0.9"/>
+    <text x="34" y="122" font-family="Hanken Grotesk, Arial, sans-serif" font-size="7.5" letter-spacing="1.2" fill="#8b877f">ACTIVE SPACE</text>
+  </svg>
+  <figcaption>Empty space treated as an active structural material.</figcaption>
+</figure>
+<p>Treats empty space as an active material rather than leftover margin. Relies on quiet asymmetry, unhurried pacing, natural tones, and restraint—removing everything non-essential so photography and words carry the emotional weight.</p>
+<p class="lookup"><strong>Look up:</strong> Kenya Hara (<em>Designing Design</em>, <em>White</em>), Muji editorial art direction, <em>Ma</em> negative space in graphic design.</p>
+
+<h2><svg aria-hidden="true"><use href="#t-arch"/></svg>Web Brutalism &amp; Terminal Functionalism</h2>
+<figure class="specimen">
+  <svg viewBox="0 0 240 156" role="img" aria-label="Miniature brutalist terminal webpage with monospace text, crisp border, and raw links">
+    <rect width="240" height="156" fill="#eef1f5"/>
+    <rect x="12" y="12" width="216" height="132" fill="#ffffff" stroke="#2c333a" stroke-width="1.4"/>
+    <line x1="78" y1="12" x2="78" y2="144" stroke="#2c333a" stroke-width="1"/>
+    <rect x="12" y="12" width="66" height="132" fill="#e6ebf0"/>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#2c333a">
+      <text x="20" y="32" font-weight="700">&gt; index_</text>
+      <text x="20" y="52" fill="#3c6e78">' About</text>
+      <text x="20" y="66" fill="#3c6e78"># Papers</text>
+      <text x="20" y="80" fill="#3c6e78">~ Blog</text>
+      <text x="20" y="94" fill="#3c6e78">* CV</text>
+      <text x="90" y="34" font-weight="700">[ README ]</text>
+      <text x="90" y="54">raw html, monospace,</text>
+      <text x="90" y="67">visible borders, zero</text>
+      <text x="90" y="80">decorative chrome.</text>
+      <text x="90" y="106" fill="#3c6e78" text-decoration="underline">view_source.html</text>
+      <text x="90" y="128" fill="#7c858e">----------------</text>
+    </g>
+  </svg>
+  <figcaption>Monospace type, visible structure, zero ornament.</figcaption>
+</figure>
+<p>The deliberate opposite of polished editorial design: visible HTML structure, monospace typefaces, raw hairlines, system colours, and zero ornament. Closer in spirit to the terminal look on my <a href="../../index.html">main homepage</a>.</p>
+<p class="lookup"><strong>Look up:</strong> Brutalist Websites, early academic homepages, monospace web typography, Bear Blog, low-tech web design (<em>Low-Tech Magazine</em>).</p>
+
+<div class="tile-break" aria-hidden="true">
+  <svg viewBox="0 0 132 40" data-tiles="trio">
+    <use href="#t-leaf" x="0" y="0" width="40" height="40"/>
+    <use href="#t-arch" x="46" y="0" width="40" height="40"/>
+    <use href="#t-steps" x="92" y="0" width="40" height="40"/>
+  </svg>
+</div>
+
+<h2><svg aria-hidden="true"><use href="#t-steps"/></svg>Foundational vocabulary to search</h2>
+<p>A handful of cross-cutting principles that explain why a layout feels calm or awkward regardless of style:</p>
+<ul class="terms">
+  <li><strong>Gestalt principles</strong> &mdash; especially <em>Continuity</em>, <em>Proximity</em>, and <em>Closure</em> (why a tight staircase reads as one formal structure while an open mosaic feels exploratory).</li>
+  <li><strong>Counterform &amp; negative space</strong> &mdash; the shape of the empty paper between text and ornament, which matters as much as the ink itself.</li>
+  <li><strong>Measure &amp; leading</strong> &mdash; line width (characters per line) balanced against line height so long-form prose feels effortless to scan.</li>
+  <li><strong>Scale contrast</strong> &mdash; breaking a uniform vertical rhythm deliberately in one place (such as a wider folio header) instead of resizing everything.</li>
+  <li><strong>Optical alignment</strong> &mdash; nudging icons, tiles, or rules by a pixel or two so they look aligned to the human eye, not just to the bounding box.</li>
+</ul>
+
+<h2><svg aria-hidden="true"><use href="#t-quarter"/></svg>Where to browse and read</h2>
+<p>Generic queries like &ldquo;web design styles&rdquo; mostly turn up trend listicles. To find actual visual philosophies and historical craft, these archives, books, and search queries are much better starting points:</p>
+
+<h3>Archives &amp; directories</h3>
+<ul class="terms">
+  <li><a href="https://www.are.na/" target="_blank" rel="noopener"><strong>Are.na</strong></a> &mdash; visual research channels curated by designers (search <em>editorial web</em>, <em>Swiss grids</em>, <em>Japanese graphic design</em>, or <em>personal websites</em>).</li>
+  <li><a href="https://oa.letterformarchive.org/" target="_blank" rel="noopener"><strong>Letterform Archive</strong></a> &mdash; free high-resolution scans of Bauhaus, De Stijl, Swiss, Constructivist, and indie print specimens.</li>
+  <li><a href="https://fontsinuse.com/" target="_blank" rel="noopener"><strong>Fonts In Use</strong></a> &mdash; real print and web artifacts indexed by style, topic, and era.</li>
+  <li><a href="https://cari.institute/aesthetics" target="_blank" rel="noopener"><strong>CARI Aesthetics Archive</strong></a> &mdash; an organized catalogue of named visual movements and design eras.</li>
+  <li><a href="https://minimal.gallery/" target="_blank" rel="noopener"><strong>Minimal Gallery</strong></a>, <a href="https://www.siteinspire.com/" target="_blank" rel="noopener"><strong>Siteinspire</strong></a> (filter by <em>Editorial</em> or <em>Typographic</em>), and <a href="https://brutalistwebsites.com/" target="_blank" rel="noopener"><strong>Brutalist Websites</strong></a> &mdash; live websites grouped by restraint and design philosophy.</li>
+</ul>
+
+<h3>Books &amp; essays</h3>
+<ul class="terms">
+  <li><strong>Matthew Butterick</strong> &mdash; <a href="https://practicaltypography.com/" target="_blank" rel="noopener"><em>Practical Typography</em></a> (free online; the fastest guide to why one page looks refined and another feels amateur).</li>
+  <li><strong>Frank Chimero</strong> &mdash; <a href="https://frankchimero.com/blog/2015/the-webs-grain/" target="_blank" rel="noopener"><em>The Web&rsquo;s Grain</em></a> (free essay on designing with the medium of the web rather than fighting it).</li>
+  <li><strong>Josef M&uuml;ller-Brockmann</strong> &mdash; <em>Grid Systems in Graphic Design</em> (the foundational text on Swiss grids).</li>
+  <li><strong>Ellen Lupton</strong> &mdash; <em>Thinking with Type</em> (an approachable visual tour of hierarchy and grids).</li>
+  <li><strong>Robert Bringhurst</strong> &mdash; <em>The Elements of Typographic Style</em> (the reference on book typography and page proportion).</li>
+  <li><strong>Kenya Hara</strong> &mdash; <em>Designing Design</em> (the best introduction to Japanese <em>Ma</em> and quiet minimalism).</li>
+  <li><strong>Edward Tufte</strong> &mdash; <em>The Visual Display of Quantitative Information</em> (and <a href="https://edwardtufte.github.io/tufte-css/" target="_blank" rel="noopener">Tufte CSS</a>, especially useful for research plots and diagrams).</li>
+</ul>
+
+<h3>Useful search queries</h3>
+<p class="lookup">&ldquo;graphic design movements timeline&rdquo; &middot; &ldquo;editorial web design showcase&rdquo; &middot; &ldquo;longform typographic web design&rdquo; &middot; &ldquo;magazine art direction grid&rdquo; &middot; &ldquo;mid-century book cover design&rdquo; &middot; &ldquo;Japanese exhibition poster typography&rdquo;</p>
+
+<div class="end-mark" aria-hidden="true">
+  <svg viewBox="0 0 132 40" data-tiles="trio">
+    <use href="#t-steps" x="0" y="0" width="40" height="40"/>
+    <use href="#t-arch" x="46" y="0" width="40" height="40"/>
+    <use href="#t-leaf" x="92" y="0" width="40" height="40"/>
+  </svg>
+</div>
+
+<footer class="end">
+  <p>A living list—I will add more references here as I read and build.</p>
+  <div class="end-links">
+    <nav aria-label="Contact">
+      <a href="mailto:skasifiqbbal31@gmail.com">Email</a><span class="sep">&middot;</span>
+      <a href="https://github.com/skasifiqbal-cs" target="_blank" rel="noopener">GitHub</a><span class="sep">&middot;</span>
+      <a href="https://www.linkedin.com/in/sk-asif-i-10a913118/" target="_blank" rel="noopener">LinkedIn</a><span class="sep">&middot;</span>
+      <a href="https://x.com/SkAsifIqbal19" target="_blank" rel="noopener">X</a>
+    </nav>
+    <a href="../index.html">&larr; All posts</a>
+  </div>
+</footer>
+
+</article>
+
+<script>
+(function () {
+  var TILES = [
+    { id: "#t-steps",   bg: "blue",  rot: [0, 90, 180, 270] },
+    { id: "#t-tri",     bg: "blue",  rot: [0, 90, 180, 270] },
+    { id: "#t-quarter", bg: "peach", rot: [0, 90, 180, 270] },
+    { id: "#t-arch",    bg: "peach", rot: [0] },
+    { id: "#t-sun",     bg: "sand",  rot: [0] },
+    { id: "#t-halves",  bg: "sand",  rot: [0, 90] },
+    { id: "#t-leaf",    bg: "sage",  rot: [0, 90, 180, 270] }
+  ];
+  var seedAttr = document.body.dataset.tileSeed;
+  var seedStr = seedAttr === "random" ? String(Math.random()) : (seedAttr || document.title || location.pathname);
+  var h = 2166136261;
+  for (var i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+  function rand() {
+    h = (h + 0x6D2B79F5) | 0;
+    var t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function pickTile(avoidBgs, avoidIds) {
+    var pool = TILES.filter(function (t) {
+      return avoidBgs.indexOf(t.bg) === -1 && avoidIds.indexOf(t.id) === -1;
+    });
+    if (!pool.length) pool = TILES.filter(function (t) { return avoidBgs.indexOf(t.bg) === -1; });
+    var tile = pool[Math.floor(rand() * pool.length)];
+    var deg = tile.rot[Math.floor(rand() * tile.rot.length)];
+    return { id: tile.id, bg: tile.bg, deg: deg };
+  }
+  function addUse(svg, tile, x, y) {
+    var u = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    u.setAttribute("href", tile.id);
+    u.setAttribute("x", x);
+    u.setAttribute("y", y);
+    u.setAttribute("width", "40");
+    u.setAttribute("height", "40");
+    if (tile.deg) u.setAttribute("transform", "rotate(" + tile.deg + " " + (x + 20) + " " + (y + 20) + ")");
+    svg.appendChild(u);
+  }
+  document.querySelectorAll("svg[data-tiles]").forEach(function (svg) {
+    var kind = svg.dataset.tiles;
+    svg.innerHTML = "";
+    if (kind === "scattered") {
+      // Open exploratory mosaic: right edge anchored, inner rows carry breathing paper pockets
+      var grid = {};
+      var rowTargets = [3, 4, 2, 3, 2]; // irregular exploratory counts with pockets
+      for (var r = 0; r < 5; r++) {
+        // Always include right-edge anchor col 4, pick remaining columns from available span
+        var cols = [4];
+        var candidates = [];
+        for (var c = Math.max(0, r - 1); c < 4; c++) candidates.push(c);
+        while (cols.length < rowTargets[r] && candidates.length) {
+          var idx = Math.floor(rand() * candidates.length);
+          cols.push(candidates.splice(idx, 1)[0]);
+        }
+        cols.sort(function (a, b) { return a - b; });
+        cols.forEach(function (col) {
+          var left = grid[r + "," + (col - 1)];
+          var up = grid[(r - 1) + "," + col];
+          var t = pickTile(
+            [left && left.bg, up && up.bg].filter(Boolean),
+            [left && left.id, up && up.id].filter(Boolean)
+          );
+          grid[r + "," + col] = t;
+          addUse(svg, t, col * 44, r * 44);
+        });
+      }
+    } else if (kind === "strip") {
+      var prev = null, prev2 = null;
+      for (var k = 0; k < 10; k++) {
+        var st = pickTile(
+          [prev && prev.bg, prev2 && prev2.bg].filter(Boolean),
+          prev ? [prev.id] : []
+        );
+        prev2 = prev;
+        prev = st;
+        addUse(svg, st, k * 44, 0);
+      }
+    } else if (kind === "trio") {
+      var usedBgs = [];
+      for (var j = 0; j < 3; j++) {
+        var tt = pickTile(usedBgs, []);
+        usedBgs.push(tt.bg);
+        addUse(svg, tt, j * 46, 0);
+      }
+    }
+  });
+
+  var bar = document.getElementById("progress");
+  function updateProgress() {
+    var h2 = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = h2 > 0 ? Math.min(100, (window.scrollY / h2) * 100) + "%" : "0%";
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  var VIEWS_API = "https://blog-views.skasifiqbal2022.workers.dev";
+  if (VIEWS_API && location.protocol === "https:") {
+    var path = location.pathname.replace(/\/index\.html$/, "/") || "/";
+    var key = "viewed:" + path;
+    var seen = false;
+    try { seen = !!sessionStorage.getItem(key); } catch (e) {}
+    fetch(VIEWS_API + "?path=" + encodeURIComponent(path), { method: seen ? "GET" : "POST" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.views !== "number") return;
+        try { if (!seen) sessionStorage.setItem(key, "1"); } catch (e) {}
+        var el = document.getElementById("view-count");
+        el.textContent = " \u00b7 " + d.views.toLocaleString() + (d.views === 1 ? " view" : " views");
+        el.hidden = false;
+      })
+      .catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
