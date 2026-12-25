@@ -145,7 +145,7 @@ header.hero {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 0.38;
 }
 .agent-trace path.traj-a {
   stroke-dasharray: 2200;
@@ -234,7 +234,7 @@ main {
   border-top: 1px solid rgba(201, 98, 40, 0.16);
   border-bottom: 1px solid rgba(201, 98, 40, 0.12);
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
   gap: 8px 18px;
@@ -345,12 +345,6 @@ h2 svg {
   color: var(--grey);
 }
 .pub-authors strong { color: var(--ink); font-weight: 600; }
-.pub-takeaway {
-  margin: 0 0 9px;
-  font-size: 16.5px;
-  line-height: 1.56;
-  color: var(--ink-soft);
-}
 .pub-links {
   display: flex;
   flex-wrap: wrap;
@@ -480,6 +474,7 @@ footer.end .sep { color: var(--line); user-select: none; }
   .hero-inner { grid-template-columns: 1fr; padding: 30px 0 28px; gap: 20px; }
   .headshot { width: 104px; height: 104px; order: -1; }
   .pub-item { margin-inline: -10px; padding: 15px 10px; grid-template-columns: 1fr; gap: 4px; }
+  .collab-strip { flex-wrap: wrap; }
   .pub-with-fig { grid-template-columns: 1fr; }
   .pub-thumb { width: 220px; margin-top: 8px; }
   .log-scroll li, .ledger li { grid-template-columns: 1fr; gap: 2px; }
@@ -568,7 +563,7 @@ footer.end .sep { color: var(--line); user-select: none; }
   <div class="collab-strip">
     <div class="collab-main">
       <svg aria-hidden="true"><use href="#t-arch"/></svg>
-      <span>Always open to collaborations and interesting research opportunities.</span>
+      <span>Looking for research internships and collaborations in multi-agent systems, robot planning, reinforcement learning and LLM agents.</span>
     </div>
     <a class="collab-cta" href="mailto:skasifiqbal31@gmail.com">Get in touch &rarr;</a>
   </div>
@@ -579,24 +574,22 @@ footer.end .sep { color: var(--line); user-select: none; }
     </div>
     <ul class="pub-list">
       <li class="pub-item">
-        <div class="pub-venue">AAMAS 2027<span>Accepted</span></div>
+        <div class="pub-venue">AAMAS 2027<span>Conference</span></div>
         <div class="pub-with-fig">
         <div>
           <p class="pub-title">K-REF: Decoupled Trajectory Optimization with SAT-Based Coordination for Multi-Robot Kinodynamic Planning</p>
           <p class="pub-authors"><strong>Sk Asif Iqbal</strong>, Rajarshi Ray</p>
-          <p class="pub-takeaway">Each robot optimizes its own candidate trajectories, a SAT solver picks a conflict-free combination, and only the robots in conflict are re-planned. Scales to crossings of up to 32 robots.</p>
-          <div class="pub-links"><span class="forthcoming">Preprint forthcoming</span></div>
+          <div class="pub-links"><span class="forthcoming">To appear</span></div>
         </div>
         <a class="pub-thumb sand" href="images/papers/kref.png" target="_blank"><img src="images/papers/kref.png" alt="Eight robots swapping places across a circle along collision-free paths planned by K-REF"></a>
         </div>
       </li>
       <li class="pub-item">
-        <div class="pub-venue">CODS 2026<span>Oral &amp; Poster</span></div>
+        <div class="pub-venue">CODS 2026<span>Conference, oral</span></div>
         <div class="pub-with-fig">
           <div>
             <p class="pub-title">An Evaluation of LLM-Modulo Framework on Multi-Agent Planning</p>
             <p class="pub-authors"><strong>Sk Asif Iqbal</strong>, Mir Md Sajid Sarwar, Rajarshi Ray</p>
-            <p class="pub-takeaway">Verifier feedback lifts LLM solve rates from 49% to 73% across 197 multi-agent tasks, while exposing inter-agent hand-offs as the core bottleneck.</p>
             <div class="pub-links">
               <a href="https://github.com/skasifiqbal-cs/llm-modulo-map" target="_blank" rel="noopener">Code</a><span class="sep">&middot;</span>
               <a href="blog/cods-2026/index.html">Blog post</a>
@@ -606,16 +599,15 @@ footer.end .sep { color: var(--line); user-select: none; }
         </div>
       </li>
       <li class="pub-item">
-        <div class="pub-venue">ISEC 2025<span>Paper</span></div>
+        <div class="pub-venue">ISEC 2025<span>Conference, oral</span></div>
         <div>
           <p class="pub-title">Explaining Unsolvability of Planning Problems in Cyber-Physical Systems</p>
           <p class="pub-authors"><strong>Sk Asif Iqbal</strong>, Mir Md Sajid Sarwar, Rajarshi Ray</p>
-          <p class="pub-takeaway">Uses bounded reachability and constraint relaxation to diagnose why hybrid-system planning tasks have no valid plan.</p>
-          <div class="pub-links"><a href="https://doi.org/10.1145/3717383.3717395" target="_blank" rel="noopener">Paper (DOI)</a></div>
+          <div class="pub-links"><a href="https://doi.org/10.1145/3717383.3717395" target="_blank" rel="noopener">Paper</a></div>
         </div>
       </li>
       <li class="pub-item">
-        <div class="pub-venue">WIESP 2022<span>AACL-IJCNLP workshop</span></div>
+        <div class="pub-venue">WIESP 2022<span>Workshop</span></div>
         <div class="pub-with-fig">
         <div>
           <p class="pub-title">Astro-mT5: Entity Extraction from Astrophysics Literature using mT5 Language Model</p>
