@@ -182,6 +182,7 @@ code {
   color: var(--grey);
 }
 .hero-meta svg { flex: none; height: 28px; width: auto; }
+.hero-strip { display: none; }
 .byline-row {
   display: flex;
   justify-content: space-between;
@@ -317,7 +318,13 @@ h3 {
 @media (max-width: 760px) {
   .masthead-band { margin-bottom: 24px; }
   .hero { padding: 22px 0 24px; }
-  .hero-meta { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hero-meta { display: none; }
+  .hero-strip {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+  }
   .byline-tiles { display: none; }
   .subtitle { font-size: 20px; margin-bottom: 20px; }
   .specimen {
@@ -373,6 +380,19 @@ h3 {
       </svg>
       <span>Notes &middot; Dec 2026</span>
     </div>
+    <!-- Mobile: full-width single-row strip of 10 spaced ceramic tiles -->
+    <svg class="hero-strip" viewBox="0 0 436 40" data-tiles="strip" aria-hidden="true">
+      <use href="#t-steps"   x="0"   y="0" width="40" height="40"/>
+      <use href="#t-sun"     x="44"  y="0" width="40" height="40"/>
+      <use href="#t-quarter" x="88"  y="0" width="40" height="40"/>
+      <use href="#t-leaf"    x="132" y="0" width="40" height="40"/>
+      <use href="#t-arch"    x="176" y="0" width="40" height="40"/>
+      <use href="#t-tri"     x="220" y="0" width="40" height="40"/>
+      <use href="#t-halves"  x="264" y="0" width="40" height="40"/>
+      <use href="#t-steps"   x="308" y="0" width="40" height="40"/>
+      <use href="#t-sun"     x="352" y="0" width="40" height="40"/>
+      <use href="#t-leaf"    x="396" y="0" width="40" height="40"/>
+    </svg>
     <h1>Visual design paradigms to explore later</h1>
     <p class="subtitle">A short field guide of movements, names, and search terms worth coming back to</p>
     <div class="byline-row">
@@ -697,6 +717,17 @@ h3 {
         prev2 = prev;
         prev = st;
         addUse(svg, st, k * 44, 0);
+      }
+    } else if (kind === "strip") {
+      var prev = null, prev2 = null;
+      for (var m = 0; m < 10; m++) {
+        var mt = pickTile(
+          [prev && prev.bg, prev2 && prev2.bg].filter(Boolean),
+          prev ? [prev.id] : []
+        );
+        prev2 = prev;
+        prev = mt;
+        addUse(svg, mt, m * 44, 0);
       }
     } else if (kind === "trio") {
       var usedBgs = [];

@@ -176,6 +176,7 @@ p.lead {
   color: var(--grey);
 }
 .hero-meta svg { flex: none; height: 28px; width: auto; }
+.hero-strip { display: none; }
 .hero h1 { font-size: clamp(33px, 4.7vw, 46px); line-height: 1.06; font-weight: 700; letter-spacing: -0.03em; max-width: none; }
 .subtitle { max-width: none; font-size: 22.5px; margin-bottom: 22px; }
 .byline {
@@ -438,7 +439,13 @@ dialog.lightbox .lb-close:hover { background: rgba(28, 27, 25, 0.95); }
 @media (max-width: 760px) {
   .masthead-band { margin-bottom: 26px; }
   .hero { padding: 24px 0 28px; }
-  .hero-meta { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hero-meta { display: none; }
+  .hero-strip {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+  }
   .hero h1, .subtitle { max-width: none; }
   .subtitle { font-size: 20px; margin-bottom: 22px; }
   .aside-figure,
@@ -496,6 +503,19 @@ dialog.lightbox .lb-close:hover { background: rgba(28, 27, 25, 0.95); }
       <svg viewBox="0 0 260 40" data-tiles="stamp6" aria-hidden="true"></svg>
       <span>Gandhinagar &middot; Dec 2026</span>
     </div>
+    <!-- Mobile: full-width single-row strip of 10 spaced ceramic tiles -->
+    <svg class="hero-strip" viewBox="0 0 436 40" data-tiles="strip" aria-hidden="true">
+      <use href="#t-steps"   x="0"   y="0" width="40" height="40"/>
+      <use href="#t-sun"     x="44"  y="0" width="40" height="40"/>
+      <use href="#t-quarter" x="88"  y="0" width="40" height="40"/>
+      <use href="#t-leaf"    x="132" y="0" width="40" height="40"/>
+      <use href="#t-arch"    x="176" y="0" width="40" height="40"/>
+      <use href="#t-tri"     x="220" y="0" width="40" height="40"/>
+      <use href="#t-halves"  x="264" y="0" width="40" height="40"/>
+      <use href="#t-steps"   x="308" y="0" width="40" height="40"/>
+      <use href="#t-sun"     x="352" y="0" width="40" height="40"/>
+      <use href="#t-leaf"    x="396" y="0" width="40" height="40"/>
+    </svg>
     <h1>My CODS 2026 experience</h1>
     <p class="subtitle">A talk, a beautiful campus, and a lot of good conversations</p>
     <div class="byline">
@@ -712,8 +732,8 @@ dialog.lightbox .lb-close:hover { background: rgba(28, 27, 25, 0.95); }
         }
       }
     } else if (kind === "frieze" || kind === "strip" || kind === "stamp6") {
-      var count = kind === "frieze" ? 12 : (kind === "stamp6" ? 6 : 8);
-      var step = kind === "quintet" ? 45 : 44;
+      var count = kind === "frieze" ? 12 : (kind === "stamp6" ? 6 : 10);
+      var step = 44;
       var prev = null, prev2 = null;
       for (var k = 0; k < count; k++) {
         var st = pickTile(
