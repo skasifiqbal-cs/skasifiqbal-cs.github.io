@@ -365,18 +365,22 @@ h2 svg {
 
 .pub-with-fig {
   display: grid;
-  grid-template-columns: 1fr 164px;
+  grid-template-columns: 1fr 172px;
   gap: 18px;
   align-items: start;
 }
 .pub-thumb {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 4 / 3;
   background: #dcebf5;
-  padding: 10px;
+  padding: 9px;
   border-radius: 5px;
   box-shadow: inset 0 0 0 1px rgba(28, 27, 25, 0.06);
   transition: transform 0.24s ease, box-shadow 0.24s ease;
 }
-.pub-thumb img { display: block; width: 100%; mix-blend-mode: multiply; }
+.pub-thumb.sand { background: #fbf0cd; }
+.pub-thumb.peach { background: #fbe4d3; }
+.pub-thumb img { display: block; max-width: 100%; max-height: 100%; min-height: 0; mix-blend-mode: multiply; }
 
 /* ---------- Scrollable News (top 5 visible) & Invited Talks ---------- */
 .scroll-wrap { position: relative; }
@@ -477,7 +481,7 @@ footer.end .sep { color: var(--line); user-select: none; }
   .headshot { width: 104px; height: 104px; order: -1; }
   .pub-item { margin-inline: -10px; padding: 15px 10px; grid-template-columns: 1fr; gap: 4px; }
   .pub-with-fig { grid-template-columns: 1fr; }
-  .pub-thumb { max-width: 240px; }
+  .pub-thumb { width: 220px; margin-top: 8px; }
   .log-scroll li, .ledger li { grid-template-columns: 1fr; gap: 2px; }
 }
 </style>
@@ -576,11 +580,14 @@ footer.end .sep { color: var(--line); user-select: none; }
     <ul class="pub-list">
       <li class="pub-item">
         <div class="pub-venue">AAMAS 2027<span>Accepted</span></div>
+        <div class="pub-with-fig">
         <div>
           <p class="pub-title">K-REF: Decoupled Trajectory Optimization with SAT-Based Coordination for Multi-Robot Kinodynamic Planning</p>
-          <p class="pub-authors"><strong>Sk Asif Iqbal</strong> et al.</p>
+          <p class="pub-authors"><strong>Sk Asif Iqbal</strong>, Rajarshi Ray</p>
           <p class="pub-takeaway">Each robot optimizes its own candidate trajectories, a SAT solver picks a conflict-free combination, and only the robots in conflict are re-planned. Scales to crossings of up to 32 robots.</p>
           <div class="pub-links"><span class="forthcoming">Preprint forthcoming</span></div>
+        </div>
+        <a class="pub-thumb sand" href="images/papers/kref.png" target="_blank"><img src="images/papers/kref.png" alt="Eight robots swapping places across a circle along collision-free paths planned by K-REF"></a>
         </div>
       </li>
       <li class="pub-item">
@@ -595,9 +602,7 @@ footer.end .sep { color: var(--line); user-select: none; }
               <a href="blog/cods-2026/index.html">Blog post</a>
             </div>
           </div>
-          <div class="pub-thumb">
-            <img src="blog/cods-2026/loop.png" alt="LLM-Modulo verification loop">
-          </div>
+          <a class="pub-thumb" href="blog/cods-2026/loop.png" target="_blank"><img src="blog/cods-2026/loop.png" alt="LLM-Modulo verification loop"></a>
         </div>
       </li>
       <li class="pub-item">
@@ -611,10 +616,13 @@ footer.end .sep { color: var(--line); user-select: none; }
       </li>
       <li class="pub-item">
         <div class="pub-venue">WIESP 2022<span>AACL-IJCNLP workshop</span></div>
+        <div class="pub-with-fig">
         <div>
           <p class="pub-title">Astro-mT5: Entity Extraction from Astrophysics Literature using mT5 Language Model</p>
           <p class="pub-authors">Madhusudan Ghosh, Payel Santra, <strong>Sk Asif Iqbal</strong>, Partha Basuchowdhuri</p>
           <div class="pub-links"><a href="https://aclanthology.org/2022.wiesp-1.12.pdf" target="_blank" rel="noopener">Paper</a></div>
+        </div>
+        <a class="pub-thumb peach" href="images/papers/astro-mt5.png" target="_blank"><img src="images/papers/astro-mt5.png" alt="The mT5 encoder in the Astro-mT5 architecture"></a>
         </div>
       </li>
     </ul>
