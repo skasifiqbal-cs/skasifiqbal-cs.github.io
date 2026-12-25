@@ -29,15 +29,15 @@
 @font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400; font-display: swap; src: url(blog/fonts/SourceSerif4-italic.woff2) format("woff2"); }
 
 :root {
-  --bg: #faf8f4;
+  --bg: #efe9de;
   --ink: #1c1b19;
   --ink-soft: #3a3834;
-  --grey: #6d6a63;
-  --line: #e4dfd5;
+  --grey: #5f5c55;
+  --line: #d8d0c1;
   --line-soft: rgba(28, 27, 25, 0.075);
   --link: #0e5a85;
   --link-hover: #083d5c;
-  --terra: #c96228;
+  --terra: #a44a19;
   --terra-deep: #7b3212;
   --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   --serif: "Source Serif 4", Georgia, serif;
@@ -71,7 +71,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--terra); outline
 /* ---------- Sticky Top Navigation (740px) with Others Dropdown ---------- */
 .topnav {
   position: sticky; top: 0; z-index: 30;
-  background: rgba(250, 248, 244, 0.92);
+  background: rgba(239, 233, 222, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -135,7 +135,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--terra); outline
   text-decoration: none;
   font: 500 14px/1.3 var(--sans);
 }
-.nav-menu a:hover { background: #f3ece2; color: var(--ink); }
+.nav-menu a:hover { background: #e5dccc; color: var(--ink); }
 .nav-menu a svg { width: 16px; height: 16px; border-radius: 3px; flex: none; }
 .nav-menu .sub { margin-left: auto; font-size: 12px; color: var(--grey); font-weight: 400; }
 
@@ -143,7 +143,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--terra); outline
 header.hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #f3ebe0 0%, var(--bg) 100%);
+  background: linear-gradient(180deg, #e5dac9 0%, var(--bg) 100%);
   border-bottom: 1px solid var(--line);
 }
 .agent-trace {
@@ -311,7 +311,7 @@ h2 svg {
 .pub-item + .pub-item { border-top: 1px solid var(--line-soft); }
 
 .pub-item:hover {
-  background: #f5eee3;
+  background: #e7decf;
   border-top-color: transparent;
   box-shadow: 0 4px 18px rgba(201, 98, 40, 0.09), inset 0 0 0 1px rgba(201, 98, 40, 0.20);
   position: relative;
@@ -391,7 +391,7 @@ h2 svg {
   position: absolute;
   left: 0; right: 10px; bottom: 0;
   height: 26px;
-  background: linear-gradient(180deg, rgba(250, 248, 244, 0) 0%, var(--bg) 100%);
+  background: linear-gradient(180deg, rgba(239, 233, 222, 0) 0%, var(--bg) 100%);
   pointer-events: none;
   transition: opacity 0.2s ease;
 }
